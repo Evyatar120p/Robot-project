@@ -1,38 +1,38 @@
 # Robot Project — 5-DOF Robotic Arm + Gripper (6× MG996R)
 
-זרוע רובוטית שולחנית בעלת **5 דרגות חופש + צבת (Gripper)** המבוססת על **6 מנועי סרוו MG996R**, בקר PWM **PCA9685**, בקר ראשי **LOLIN NodeMCU (ESP8266)** עם ממשק שליטה אלחוטי בדפדפן (Wi-Fi Web UI), וחלקים מכניים פרמטריים להדפסת תלת-ממד ב-**PLA**.
+A desktop **5-DOF + Gripper** robotic arm built around **6× MG996R servos**, a **PCA9685** 16-channel I2C PWM driver, a **LOLIN NodeMCU (ESP8266)** main controller with a built-in Wi-Fi Web UI, and custom parametric **PLA** 3D-printed parts.
 
-## חומרה וציוד (BOM)
-המלאי המלא מתועד ב-[robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf](robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf):
-- **6×** מנועי סרוו `MG996R` (180°)
-- **1×** בקר סרוו `PCA9685` (16 ערוצים, I2C) + 2 לגיבוי
-- **1×** `LOLIN NodeMCU (ESP8266MOD)` — בקר ראשי (Wi-Fi Web UI + Serial)
-- **1×** `Arduino Nano (USB-C)` — תמיכה משנית (שלב המשך)
-- **1×** ספק כוח ממותג `5V / 10A` במארז מתכת + כבל 230V מוארק
-- **1–2×** קבלים אלקטרוליטיים `1000µF / 16V` לייצוב קו הסרוואים
-- **2×** מיסבים כדוריים `6806-2RS` (`ID=30mm, OD=42mm, W=7mm`) לבסיס הזרוע
-- ברגי `M3` + אינסרטים מפליז לחיבור חלקי PLA
-- נוריות `LED` + נגדים לחיווי מצב, ומודול ממסר `5V` (אופציונלי)
+## Bill of Materials (BOM)
+Full photographed inventory is documented in [robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf](robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf):
+- **6×** `MG996R` standard RC servos (180°)
+- **1×** `PCA9685` 16-channel I2C PWM servo driver (+ 2 spares)
+- **1×** `LOLIN NodeMCU (ESP8266MOD)` — primary controller (Wi-Fi Web UI + Serial JSON)
+- **1×** `Arduino Nano (USB-C)` — optional secondary controller
+- **1×** `5V / 10A` metal-enclosed AC–DC switching power supply + grounded 230V AC cord
+- **1–2×** `1000µF / 16V` radial electrolytic capacitors for servo rail decoupling
+- **2×** `6806-2RS` sealed ball bearings (`ID=30 mm, OD=42 mm, W=7 mm`) for the rotating base turret
+- `M3` screws, nuts, and brass heat-set inserts for PLA joints
+- Status `LEDs` + resistors, and optional `5V` single-channel relay module
 
-## מבנה המאגר
+## Repository Structure
 ```text
 Robot-project/
 ├── docs/
-│   ├── wiring.md                    # מדריך חיווט, פינים ובטיחות חשמל
-│   └── assembly.md                  # מדריך הרכבה מכנית, אינסרטים ואיפוס סרוואים
+│   ├── wiring.md                    # Pinout, power wiring, and electrical safety guide
+│   └── assembly.md                  # PLA print settings, heat-set inserts, and assembly guide
 ├── firmware/
-│   ├── calibration/servo_center/    # קושחת בדיקת ספסל ואיפוס ל-90° לפני הרכבה
-│   └── nodemcu_arm_controller/      # קושחה ראשית ל-NodeMCU (Web UI + Easing + Serial JSON)
+│   ├── calibration/servo_center/    # Bench test & 90° centering utility (before mounting horns)
+│   └── nodemcu_arm_controller/      # Main NodeMCU firmware (Web UI + smooth motion + Serial JSON)
 ├── hardware/
-│   └── cad/                         # מודלי CAD פרמטריים (STEP / STL להדפסה ב-PLA)
+│   └── cad/                         # Parametric OpenSCAD models for 3D printing (PLA)
 ├── software/
-│   ├── kinematics.py                # קינמטיקה ישירה והפוכה (FK / IK)
-│   └── test_kinematics.py           # בדיקות יחידה (pytest)
+│   ├── kinematics.py                # Analytical forward & inverse kinematics (FK / IK)
+│   └── test_kinematics.py           # Unit tests (pytest)
 └── robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf
 ```
 
-## התחלה מהירה
-1. קרא קודם את [מדריך החיווט והבטיחות](docs/wiring.md) ואמת מתח `5.0V` בספק בעזרת רב-מודד לפני חיבור רכיבים.
-2. צרוב את `firmware/calibration/servo_center/` על ה-NodeMCU ומרכז את כל 6 הסרוואים ל-`90°` **לפני** הברגת זרועות הסרוו.
-3. הדפס את חלקי ה-STL שבתיקיית `hardware/cad/stl/` ופעל לפי [מדריך ההרכבה](docs/assembly.md).
-4. צרוב את `firmware/nodemcu_arm_controller/`, התחבר לרשת ה-Wi-Fi של הזרוע ופתח את ממשק השליטה בדפדפן.
+## Quick Start
+1. Read [docs/wiring.md](docs/wiring.md) and verify `5.0V` output on the PSU with a multimeter before connecting any electronics.
+2. Flash `firmware/calibration/servo_center/` to the NodeMCU and center all 6 servos to `90°` **before** attaching servo horns.
+3. Print the parts in `hardware/cad/` and follow [docs/assembly.md](docs/assembly.md).
+4. Flash `firmware/nodemcu_arm_controller/`, connect to the `RobotArm-AP` Wi-Fi network, and open `http://192.168.4.1` in your browser.

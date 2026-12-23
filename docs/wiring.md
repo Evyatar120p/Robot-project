@@ -1,68 +1,68 @@
-# מדריך חיווט, הזנת כוח ובטיחות חשמל
+# Wiring, Power Distribution, and Electrical Safety Guide
 
 > [!CAUTION]
-> **בטיחות 230V AC:** ספק הכוח הממותג מתחבר ישירות למתח רשת.
-> - ודא על המדבקה שהספק הוא אכן **5V / 10A**.
-> - חבר כבל 230V תקני עם **הארקה (צהוב-ירוק)** להדק `⏚ / PE` בגוף המתכת.
-> - **אל תיגע בהדקי ה-AC כשהספק מחובר לחשמל**, והדפס את מכסה הבטיחות מ-`hardware/cad/stl/` לפני שימוש קבוע.
-> - לפני חיבור ה-PCA9685 או ה-NodeMCU, מדוד את היציאה (`+V` / `-V`) עם רב-מודד וודא `5.0V ± 0.1V` (ניתן לכוון בעזרת טרימר `+V ADJ`).
+> **230V AC Mains Safety:** The metal-enclosed switching power supply connects directly to AC mains.
+> - Confirm the label on the PSU is rated **5V / 10A** before plugging it in.
+> - Use a grounded 3-wire AC cord with **Protective Earth (PE, green/yellow)** firmly attached to the `⏚` chassis terminal.
+> - **Never touch the AC terminals while powered**, and install the 3D-printed `psu_terminal_safety_cover` from `hardware/cad/enclosures.scad` before regular use.
+> - Measure the DC output (`+V` / `-V`) with a multimeter **before** connecting the PCA9685 or NodeMCU and confirm `5.0V ± 0.1V` (adjust with `+V ADJ` trimpot if needed).
 
 ---
 
-## 1. טבלת חיבורים — NodeMCU (ESP8266) ↔ PCA9685
+## 1. Logic Wiring — NodeMCU (ESP8266) ↔ PCA9685
 
-| NodeMCU (ESP8266) | GPIO | PCA9685 | הערות |
+| NodeMCU (ESP8266) | GPIO | PCA9685 | Notes |
 | :--- | :--- | :--- | :--- |
-| `3V3` | — | `VCC` | הזנת לוגיקה 3.3V ל-PCA9685 (לא לבלבל עם `V+`!) |
-| `GND` | — | `GND` | אדמה משותפת חובה בין הבקר, ה-PCA9685 והספק |
-| `D2` | `GPIO4` | `SDA` | קו נתונים I2C |
-| `D1` | `GPIO5` | `SCL` | קו שעון I2C |
-| `D5` *(אופציונלי)* | `GPIO14` | `OE` | Output Enable (LOW = פעיל, HIGH = כיבוי PWM מיידי) |
+| `3V3` | — | `VCC` | 3.3V logic power for PCA9685 (do **not** confuse with `V+`) |
+| `GND` | — | `GND` | Common ground required between MCU, PCA9685, and PSU |
+| `D2` | `GPIO4` | `SDA` | I2C Data |
+| `D1` | `GPIO5` | `SCL` | I2C Clock |
+| `D5` *(optional)* | `GPIO14` | `OE` | Output Enable (`LOW` = active, `HIGH` = instant PWM cutoff) |
 
 ---
 
-## 2. הזנת כוח לסרוואים (`5V / 10A`) וקבל ייצוב
+## 2. Servo Power Rail (`5V / 10A`) & Decoupling Capacitor
 
-1. **חיווט עבה בלבד (`16–18 AWG`):** חבר את `+V` ו-`-V` של ספק ה-5V/10A ישירות לבלוק ההדקים הירוק (`V+` ו-`GND`) שעל לוח ה-**PCA9685**.
-   - **אין להשתמש בחוטי Dupont** לקו ה-10A הראשי!
-2. **קבל ייצוב (`1000µF / 16V`):**
-   - הלחם קבל אחד (`1000µF / 16V`) במקום המיועד על גבי ה-PCA9685 (`C2`).
-   - **שים לב לקוטביות:** הרגל הארוכה (`+`) לחיוב (`+`), והפס הלבן/רגל קצרה (`-`) לשלילי (`-`). קבל הפוך עלול להתפוצץ!
-3. **הזנת ה-NodeMCU:**
-   - בשלב הפיתוח: דרך כבל USB למחשב (ודא ש-`GND` מחובר בין NodeMCU ל-PCA9685).
-   - בעבודה עצמאית ללא מחשב: ניתן להזין `5V` מהספק אל פין `VIN` ו-`GND` של ה-NodeMCU (אל תחבר USB ו-`VIN` יחד ללא דיודת הגנה אם אינך בטוח בגרסת הלוח).
+1. **Use heavy-gauge wire (`16–18 AWG`):** Connect `+V` and `-V` from the `5V / 10A` PSU directly to the green screw terminal (`V+` and `GND`) on the **PCA9685**.
+   - **Do NOT use Dupont jumper wires** for the main 10A power rail.
+2. **Bulk decoupling capacitor (`1000µF / 16V`):**
+   - Solder one `1000µF / 16V` electrolytic capacitor onto the `C2` footprint on the PCA9685 board.
+   - **Check polarity twice:** long lead (`+`) to `+`, white stripe / short lead (`-`) to `-`.
+3. **Powering the NodeMCU:**
+   - During development: via USB cable from your PC (ensure `GND` is shared with the PCA9685).
+   - Standalone operation: feed `5V` from the PSU to `VIN` and `GND` on the NodeMCU (avoid connecting USB and `VIN` simultaneously unless your board has a protection diode).
 
 ---
 
-## 3. מיפוי ערוצי סרוו על ה-PCA9685
+## 3. PCA9685 Servo Channel Map
 
-| ערוץ PCA9685 | ציר (Joint) | תיאור תנועה | זווית התחלתית (Home) | טווח בטיחות מומלץ |
+| PCA9685 Channel | Joint | Motion | Home Angle | Recommended Soft Limits |
 | :---: | :--- | :--- | :---: | :---: |
-| **0** | `Base` | סיבוב בסיס (Yaw) | `90°` | `10° – 170°` |
-| **1** | `Shoulder` | הטיה כתף (Pitch) | `90°` | `20° – 160°` |
-| **2** | `Elbow` | כיפוף מרפק (Pitch) | `90°` | `15° – 165°` |
-| **3** | `Wrist Pitch` | הטיה שורש כף יד | `90°` | `15° – 165°` |
-| **4** | `Wrist Roll` | סיבוב שורש כף יד | `90°` | `10° – 170°` |
-| **5** | `Gripper` | פתיחה / סגירה של הצבת | `90°` | `40° – 130°` *(לכייל לפי צבת)* |
+| **0** | `Base` | Base rotation (Yaw) | `90°` | `10° – 170°` |
+| **1** | `Shoulder` | Lower arm pitch | `90°` | `20° – 160°` |
+| **2** | `Elbow` | Upper arm pitch | `90°` | `15° – 165°` |
+| **3** | `Wrist Pitch` | Wrist tilt | `90°` | `15° – 165°` |
+| **4** | `Wrist Roll` | Wrist rotation | `90°` | `10° – 170°` |
+| **5** | `Gripper` | Open / Close jaws | `90°` | `40° – 130°` *(calibrate to gripper)* |
 
-> **כיוון חיבור תקע הסרוו על ה-PCA9685:**
-> - **חום / שחור** → `GND` (שורה תחתונה)
-> - **אדום** → `V+` (שורה אמצעית)
-> - **כתום / צהוב** → `PWM` (שורה עליונה)
-
----
-
-## 4. נוריות חיווי LED (אופציונלי)
-
-חבר כל נורית דרך נגד `220Ω` או `330Ω` ל-`GND`:
-- `D6 (GPIO12)` → LED ירוק: המערכת מוכנה / Wi-Fi מחובר
-- `D7 (GPIO13)` → LED צהוב/כחול: הזרוע בתנועה
+> **Servo plug orientation on the PCA9685:**
+> - **Brown / Black** → `GND` (bottom row)
+> - **Red** → `V+` (middle row)
+> - **Orange / Yellow** → `PWM` (top row)
 
 ---
 
-## 5. צ'ק-ליסט לפני הדלקה ראשונה
-- [ ] מדבקה על הספק מאומתת כ-`5V / 10A` וכבל ה-AC מוארק.
-- [ ] מדידת `5.0V` ברב-מודד ללא עומס.
-- [ ] קוטביות קבל `1000µF` על ה-PCA9685 נבדקה פעמיים.
-- [ ] אין קצר בין `V+` ל-`GND` (בדיקת רציפות ברב-מודד כשהספק מנותק).
-- [ ] `VCC` של ה-PCA9685 מחובר ל-`3V3` של ה-NodeMCU (ולא ל-`5V`).
+## 4. Status LEDs (Optional)
+
+Connect each LED in series with a `220Ω–330Ω` resistor to `GND`:
+- `D6 (GPIO12)` → Green LED: System ready / Wi-Fi AP active
+- `D7 (GPIO13)` → Yellow/Blue LED: Arm in motion
+
+---
+
+## 5. Pre-Power-On Checklist
+- [ ] PSU label verified as `5V / 10A` and AC earth (`PE`) is connected.
+- [ ] Multimeter reads `5.0V` on PSU DC output with no load.
+- [ ] `1000µF` capacitor polarity on PCA9685 double-checked.
+- [ ] Continuity test confirms no short between `V+` and `GND` (with power unplugged).
+- [ ] PCA9685 `VCC` is connected to NodeMCU `3V3` (not `5V`).

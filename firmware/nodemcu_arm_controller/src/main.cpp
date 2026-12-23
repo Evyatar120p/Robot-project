@@ -158,11 +158,11 @@ void updateMotion() {
 // --- Web UI (Stored in Flash) ---
 const char INDEX_HTML[] PROGMEM = R"rawliteral(
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>בקר זרוע רובוטית 5-DOF</title>
+<title>5-DOF Robotic Arm Controller</title>
 <style>
   body { font-family: system-ui, sans-serif; background:#0f172a; color:#f1f5f9; margin:0; padding:16px; }
   .card { max-width:520px; margin:0 auto; background:#1e293b; border-radius:14px; padding:18px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
@@ -181,30 +181,30 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
 </head>
 <body>
 <div class="card">
-  <h1>🤖 בקר זרוע רובוטית (6× MG996R)</h1>
+  <h1>5-DOF Robotic Arm Controller (6x MG996R)</h1>
   <div id="sliders"></div>
   <div class="row">
-    <div class="lbl"><span>מהירות תנועה (°/שנ')</span><span id="spdVal">45</span></div>
+    <div class="lbl"><span>Motion Speed (deg/s)</span><span id="spdVal">45</span></div>
     <input type="range" id="speed" min="10" max="120" value="45" oninput="setSpeed(this.value)">
   </div>
   <div class="btns">
-    <button class="primary" onclick="api('/api/home')">🏠 בית (90°)</button>
-    <button class="danger" onclick="api('/api/estop')">🛑 עצירת חירום</button>
-    <button class="ok" onclick="api('/api/wp/add')">➕ שמור נקודה</button>
-    <button class="primary" onclick="api('/api/wp/play')">▶️ הרץ רצף</button>
-    <button class="muted" onclick="api('/api/wp/clear')">🗑️ נקה נקודות</button>
-    <button class="ok" onclick="api('/api/resume')">⚡ שחרר עצירה</button>
+    <button class="primary" onclick="api('/api/home')">Home (90°)</button>
+    <button class="danger" onclick="api('/api/estop')">E-Stop</button>
+    <button class="ok" onclick="api('/api/wp/add')">+ Save Waypoint</button>
+    <button class="primary" onclick="api('/api/wp/play')">Play Sequence</button>
+    <button class="muted" onclick="api('/api/wp/clear')">Clear Waypoints</button>
+    <button class="ok" onclick="api('/api/resume')">Release E-Stop</button>
   </div>
-  <div id="status">מתחבר...</div>
+  <div id="status">Connecting...</div>
 </div>
 <script>
 const joints = [
-  {i:0, n:'בסיס (Base)', min:10, max:170},
-  {i:1, n:'כתף (Shoulder)', min:20, max:160},
-  {i:2, n:'מרפק (Elbow)', min:15, max:165},
-  {i:3, n:'הטיית יד (Wrist Pitch)', min:15, max:165},
-  {i:4, n:'סיבוב יד (Wrist Roll)', min:10, max:170},
-  {i:5, n:'צבת (Gripper)', min:40, max:130}
+  {i:0, n:'Base (Yaw)', min:10, max:170},
+  {i:1, n:'Shoulder (Pitch)', min:20, max:160},
+  {i:2, n:'Elbow (Pitch)', min:15, max:165},
+  {i:3, n:'Wrist Pitch', min:15, max:165},
+  {i:4, n:'Wrist Roll', min:10, max:170},
+  {i:5, n:'Gripper', min:40, max:130}
 ];
 const box = document.getElementById('sliders');
 joints.forEach(j => {
@@ -225,7 +225,7 @@ function setSpeed(val) {
 }
 function api(url) {
   fetch(url).then(r => r.json()).then(d => {
-    document.getElementById('status').textContent = d.msg || 'בוצע';
+    document.getElementById('status').textContent = d.msg || 'Done';
     syncState();
   });
 }
@@ -236,8 +236,8 @@ function syncState() {
       document.getElementById('v'+i).textContent = Math.round(a) + '°';
     });
     document.getElementById('status').textContent =
-      (d.estop ? '🛑 עצירת חירום פעילה' : (d.playing ? '▶️ מריץ רצף' : '✅ מוכן')) +
-      ` | נקודות שמורות: ${d.waypoints}`;
+      (d.estop ? 'E-STOP ACTIVE' : (d.playing ? 'Playing sequence' : 'Ready')) +
+      ` | Saved waypoints: ${d.waypoints}`;
   }).catch(() => {});
 }
 syncState();
@@ -287,19 +287,19 @@ void setupWebServer() {
     if (server.hasArg("v")) {
       maxSpeedDegPerSec = constrain(server.arg("v").toFloat(), 5.0f, 180.0f);
     }
-    server.send(200, "application/json", "{\"msg\":\"speed updated\"}");
+    server.send(200, "application/json", "{\"msg\":\"Speed updated\"}");
   });
   server.on("/api/home", HTTP_GET, []() {
     goHome();
-    server.send(200, "application/json", "{\"msg\":\"חוזר למצב בית (90°)\"}");
+    server.send(200, "application/json", "{\"msg\":\"Returning to home (90 deg)\"}");
   });
   server.on("/api/estop", HTTP_GET, []() {
     triggerEstop();
-    server.send(200, "application/json", "{\"msg\":\"עצירת חירום הופעלה\"}");
+    server.send(200, "application/json", "{\"msg\":\"E-Stop triggered\"}");
   });
   server.on("/api/resume", HTTP_GET, []() {
     releaseEstop();
-    server.send(200, "application/json", "{\"msg\":\"שוחרר מעצירת חירום\"}");
+    server.send(200, "application/json", "{\"msg\":\"E-Stop released\"}");
   });
   server.on("/api/wp/add", HTTP_GET, []() {
     if (waypointCount < MAX_WAYPOINTS) {
@@ -307,14 +307,14 @@ void setupWebServer() {
         waypoints[waypointCount][j] = targetDeg[j];
       }
       waypointCount++;
-      server.send(200, "application/json", "{\"msg\":\"נקודה נשמרה\"}");
+      server.send(200, "application/json", "{\"msg\":\"Waypoint saved\"}");
     } else {
-      server.send(400, "application/json", "{\"msg\":\"הזיכרון מלא\"}");
+      server.send(400, "application/json", "{\"msg\":\"Waypoint buffer full\"}");
     }
   });
   server.on("/api/wp/play", HTTP_GET, []() {
     if (waypointCount == 0) {
-      server.send(400, "application/json", "{\"msg\":\"אין נקודות שמורות\"}");
+      server.send(400, "application/json", "{\"msg\":\"No saved waypoints\"}");
       return;
     }
     estopActive = false;
@@ -325,12 +325,12 @@ void setupWebServer() {
     for (uint8_t j = 0; j < NUM_JOINTS; j++) {
       setTargetAngle(j, waypoints[0][j]);
     }
-    server.send(200, "application/json", "{\"msg\":\"מריץ רצף נקודות\"}");
+    server.send(200, "application/json", "{\"msg\":\"Playing waypoint sequence\"}");
   });
   server.on("/api/wp/clear", HTTP_GET, []() {
     playingSequence = false;
     waypointCount = 0;
-    server.send(200, "application/json", "{\"msg\":\"הנקודות נמחקו\"}");
+    server.send(200, "application/json", "{\"msg\":\"Waypoints cleared\"}");
   });
 
   server.begin();
