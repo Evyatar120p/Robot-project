@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T12:37:46Z",
+  "generated_at": "2026-12-27T12:41:01Z",
   "project": {
     "name": "Robot Arm 5-DOF + Gripper (6x MG996R)",
     "description": "Desktop 5-DOF + Gripper robotic arm with 6x MG996R servos, PCA9685 PWM driver, LOLIN NodeMCU (ESP8266), parametric OpenSCAD PLA parts, and analytical FK/IK.",
@@ -1612,7 +1612,7 @@
         "raw_code": " M",
         "staged": false,
         "untracked": false,
-        "path": "firebase.json"
+        "path": "dashboard/static/styles.css"
       },
       {
         "status": "??",
@@ -2257,9 +2257,121 @@
         "staged": false,
         "untracked": true,
         "path": ".firebase/hosting.cHVibGlj.cache"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_01.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_02.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_03.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_04.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_05.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_06.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_07.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_08.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_09.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_10.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_11.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_12.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_13.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_14.jpg"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/img/part_15.jpg"
       }
     ],
     "recent_commits": [
+      {
+        "hash": "fef4185e28a5f0d63bb95ea8247c4147c02b626c",
+        "short_hash": "fef4185",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T14:38:00+02:00",
+        "subject": "Fix Brave/CDN block & stale CSS cache: 100% self-contained WebGL kinematic 3D + no-cache headers"
+      },
       {
         "hash": "6d984ae00f52482df259e0b97b41d50a457f1f4e",
         "short_hash": "6d984ae",
@@ -2515,8 +2627,8 @@
       "passed": 7,
       "failed": 0,
       "total": 7,
-      "duration_s": 0.516,
-      "checked_at": "2026-12-27T12:37:47Z",
+      "duration_s": 0.891,
+      "checked_at": "2026-12-27T12:41:02Z",
       "source_mtime": 1798193467.0473468
     }
   },

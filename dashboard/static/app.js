@@ -411,21 +411,47 @@
     renderPrinting();
   }
 
+  const PART_IMGS = {
+    bom_mg996r_servos: "img/part_01.jpg",
+    bom_pca9685_drivers: "img/part_02.jpg",
+    bom_arduino_nano: "img/part_03.jpg",
+    bom_nodemcu_esp8266: "img/part_04.jpg",
+    bom_relay_5v: "img/part_05.jpg",
+    bom_psu_5v_10a: "img/part_06.jpg",
+    bom_cpt_dcdc_usbc: "img/part_07.jpg",
+    bom_dc_barrel_jack: "img/part_08.jpg",
+    bom_dupont_ribbons: "img/part_09.jpg",
+    bom_cap_1000uf: "img/part_10.jpg",
+    bom_bearings_6806: "img/part_11.jpg",
+    bom_m3_fasteners: "img/part_12.jpg",
+    bom_m3_heat_inserts: "img/part_13.jpg",
+    bom_resistors: "img/part_14.jpg",
+    bom_leds: "img/part_15.jpg",
+  };
+  const SUB_ICON = { electronics_bom: "🔌", firmware: "💾", software_kinematics: "📐", docs_checklists: "📄" };
+
   function renderInUse(subName) {
     const q = $("inUseSearch").value.trim().toLowerCase();
     const sf = $("subFilter").value;
     const rows = (state.components || []).filter((c) =>
       c.subsystem !== "cad_print" && (!sf || c.subsystem === sf) && (!q || (c.name + " " + (c.notes || "")).toLowerCase().includes(q))
     );
-    $("inUseBody").innerHTML = rows.map((c) => `
+    $("inUseBody").innerHTML = rows.map((c) => {
+      const img = PART_IMGS[c.id];
+      const media = img
+        ? `<img class="part-thumb" src="${img}" alt="${esc(c.name)}" data-zoom-img="${img}" data-zoom-cap="${esc(c.name)}" loading="lazy" />`
+        : `<div class="part-ph">${SUB_ICON[c.subsystem] || "⚙️"}</div>`;
+      return `
       <tr>
+        <td>${media}</td>
         <td><b>${esc(c.name)}</b></td>
         <td>${c.qty ?? 1}</td>
         <td class="muted">${esc(subName[c.subsystem] || c.subsystem)}</td>
         <td><span class="st ${esc(c.status)}">${esc(STATUS_HE[c.status] || c.status)}</span></td>
         <td><div class="bar" style="margin:0;min-width:65px"><i style="width:${+c.progress_pct || 0}%"></i></div><small class="muted">${c.progress_pct ?? 0}%</small></td>
         <td class="muted">${esc(c.notes)}</td>
-      </tr>`).join("") || `<tr><td colspan="6" class="muted">לא נמצאו רכיבים תואמים</td></tr>`;
+      </tr>`;
+    }).join("") || `<tr><td colspan="7" class="muted">לא נמצאו רכיבים תואמים</td></tr>`;
   }
 
   function renderPrinting() {
@@ -490,6 +516,9 @@
   $("speedSlider").addEventListener("input", () => updateCmd(false));
 
   document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom-img]");
+    if (z) { $("imgModalSrc").src = z.dataset.zoomImg; $("imgModalCap").textContent = z.dataset.zoomCap || ""; $("imgModal").classList.remove("hidden"); return; }
+    if (e.target.closest("#imgModal")) { $("imgModal").classList.add("hidden"); return; }
     const v = e.target.closest("[data-view-stl]");
     if (v) return openInViewer(v.dataset.viewStl);
     const m = e.target.closest("[data-mode]");
