@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Robot Arm 5-DOF — Dashboard</title>
+<title>Robot Arm 5-DOF — Dashboard &amp; Remote</title>
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,40 +12,118 @@
     <h1>🦾 Robot Arm 5-DOF</h1>
     <small id="generated">טוען…</small>
   </div>
-  <div class="overall">
-    <div class="ring" id="ring"><span id="overallPct">0%</span></div>
-  </div>
+  <div class="ring" id="ring"><span id="overallPct">0%</span></div>
 </header>
 
-<section id="subsystems" class="grid"></section>
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">📊 דאשבורד</button>
+  <button class="tab" data-tab="inuse">🔌 רכיבים שבשימוש</button>
+  <button class="tab" data-tab="printing">🖨️ חלקים להדפסה &amp; STL</button>
+  <button class="tab" data-tab="remote">🎮 שלט זרוע</button>
+</nav>
 
-<section class="split">
-  <div class="panel viewer-panel">
-    <div class="panel-head">
-      <h2>מציג STL תלת-ממדי</h2>
-      <select id="stlSelect"><option value="__all__">🔩 כל החלקים (תצוגה משולבת)</option></select>
+<!-- TAB 1: OVERVIEW -->
+<main id="tab-overview" class="view-tab active">
+  <section id="subsystems" class="grid"></section>
+  <section class="split">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🤖 תצוגת 3D מחוברת (הרכבה / חלקים)</h2>
+        <select id="stlSelect"></select>
+      </div>
+      <canvas id="viewer"></canvas>
+      <div class="viewer-bar">
+        <small id="viewerInfo" class="muted">גרור לסיבוב • גלגלת לזום</small>
+        <div class="viewer-btns">
+          <button class="pill" data-mode="__assembled__">🤖 הכל מחובר</button>
+          <button class="pill" data-mode="stl/base_assembly_preview.stl">⚙️ הרכבת בסיס</button>
+          <button class="pill" data-mode="stl/base_assembly_cutaway.stl">✂️ חתך בסיס</button>
+          <button class="pill" data-mode="__all__">🧩 כל החלקים</button>
+        </div>
+      </div>
     </div>
-    <canvas id="viewer"></canvas>
-    <small id="viewerInfo" class="muted">גרור לסיבוב • גלגלת לזום</small>
-  </div>
-  <div class="panel">
-    <h2>פעילות אחרונה</h2>
-    <ul id="activity" class="activity"></ul>
-  </div>
-</section>
+    <div class="panel">
+      <h2>🕒 פעילות אחרונה</h2>
+      <ul id="activity" class="activity"></ul>
+    </div>
+  </section>
+</main>
 
-<section class="panel">
-  <div class="panel-head">
-    <h2>רכיבים</h2>
-    <select id="subFilter"><option value="">כל תתי-המערכות</option></select>
-  </div>
-  <table>
-    <thead><tr><th>רכיב</th><th>תת-מערכת</th><th>סטטוס</th><th>התקדמות</th><th>אחראי</th><th>3D</th></tr></thead>
-    <tbody id="components"></tbody>
-  </table>
-</section>
+<!-- TAB 2: COMPONENTS IN USE -->
+<main id="tab-inuse" class="view-tab">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🔌 רכיבים שבשימוש (אלקטרוניקה, קושחה ותוכנה)</h2>
+      <select id="subFilter"><option value="">כל הקטגוריות</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>רכיב</th><th>כמות</th><th>קטגוריה</th><th>סטטוס</th><th>התקדמות</th><th>הערות</th></tr></thead>
+        <tbody id="inUseBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
 
-<footer class="muted">מתעדכן אוטומטית כל 15 שניות • מקור: <code>dashboard/project_state.json</code></footer>
+<!-- TAB 3: 3D PRINTING & STL -->
+<main id="tab-printing" class="view-tab">
+  <section class="grid" id="printStats"></section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>🖨️ חלקים להדפסה (Bambu P2S — PLA)</h2>
+      <div class="viewer-btns">
+        <button class="pill" id="openAssembledBtn">🤖 פתח הרכבה מחוברת ב-3D</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>חלק</th><th>סטטוס הדפסה</th><th>קובץ STL</th><th>פרופיל Slicer</th><th>התקדמות</th><th>3D</th></tr></thead>
+        <tbody id="printBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- TAB 4: REMOTE CONTROL (PREVIEW / READY FOR CONNECTION) -->
+<main id="tab-remote" class="view-tab">
+  <section class="panel remote-banner">
+    <div>
+      <b>🎮 שלט שליטה בזרוע — מצב הכנה (ללא חיבור חומרה עדיין)</b>
+      <div class="muted">כרגע הפקדים עובדים במצב הדמיה בלבד. בהמשך נחבר אותם ישירות ל-NodeMCU (`192.168.4.1`) או ל-Firebase Realtime Database.</div>
+    </div>
+    <span class="st pending">לא מחובר</span>
+  </section>
+
+  <section class="split">
+    <div class="panel">
+      <h2>צירים (6× MG996R)</h2>
+      <div id="sliders" class="sliders"></div>
+      <div class="preset-row">
+        <button class="pill" data-preset="home">🏠 Home (90°)</button>
+        <button class="pill" data-preset="rest">😴 מנוחה</button>
+        <button class="pill" data-preset="pick">🤏 אחיזה</button>
+        <button class="pill danger" data-preset="stop">⛔ עצירת חירום</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>הגדרות חיבור עתידיות &amp; פקודת JSON</h2>
+      <div class="conn-box">
+        <label>מצב חיבור
+          <select disabled><option>NodeMCU Local (http://192.168.4.1)</option><option>Firebase Cloud Relay</option></select>
+        </label>
+        <label>מהירות תנועה (°/שנייה)
+          <input type="range" id="speedSlider" min="10" max="120" value="45" />
+          <small id="speedVal">45°/s</small>
+        </label>
+      </div>
+      <h3 class="subh">פקודת Serial / API שתשלח:</h3>
+      <pre id="cmdPreview" class="codebox"></pre>
+      <button class="btn-send" disabled>שלח לזרוע (יפעל לאחר חיבור חומרה)</button>
+    </div>
+  </section>
+</main>
+
+<footer class="muted">מתעדכן אוטומטית כל 15 שניות • Robot Arm 5-DOF Hub</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

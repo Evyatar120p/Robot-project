@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T11:56:53Z",
+  "generated_at": "2026-12-27T12:26:48Z",
   "project": {
     "name": "Robot Arm 5-DOF + Gripper (6x MG996R)",
     "description": "Desktop 5-DOF + Gripper robotic arm with 6x MG996R servos, PCA9685 PWM driver, LOLIN NodeMCU (ESP8266), parametric OpenSCAD PLA parts, and analytical FK/IK.",
@@ -1584,14 +1584,28 @@
         "raw_code": " M",
         "staged": false,
         "untracked": false,
-        "path": "PROJECT_STATUS.md"
+        "path": "README.md"
       },
       {
         "status": "M",
         "raw_code": " M",
         "staged": false,
         "untracked": false,
-        "path": "README.md"
+        "path": "dashboard/static/app.js"
+      },
+      {
+        "status": "M",
+        "raw_code": " M",
+        "staged": false,
+        "untracked": false,
+        "path": "dashboard/static/index.html"
+      },
+      {
+        "status": "M",
+        "raw_code": " M",
+        "staged": false,
+        "untracked": false,
+        "path": "dashboard/static/styles.css"
       },
       {
         "status": "??",
@@ -2236,268 +2250,16 @@
         "staged": false,
         "untracked": true,
         "path": ".firebase/hosting.cHVibGlj.cache"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": ".firebaserc"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/__init__.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/project_state.json"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/server.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/static/app.js"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/static/index.html"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/static/styles.css"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/sync_dashboard.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/__init__.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/__init__.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/conftest.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/e2e_browser.mjs"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/runner.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/test_tier0_infra.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/test_tier1_features.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/test_tier2_boundary.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/test_tier3_cross_feature.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/e2e/test_tier4_workflow.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "dashboard/tests/test_m1_sync_server.py"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "firebase.json"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/app.js"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/data/cad_assets.json"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/data/state.json"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/index.html"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/base_assembly_cutaway.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/base_assembly_preview.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/base_housing.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/bearing_spacer.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/elbow_link.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/electronics_tray.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/gripper_finger_left.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/gripper_finger_right.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/psu_terminal_safety_cover.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/servo_clevis_bracket.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/shoulder_link.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/stl/turret_hub.stl"
-      },
-      {
-        "status": "??",
-        "raw_code": "??",
-        "staged": false,
-        "untracked": true,
-        "path": "public/styles.css"
       }
     ],
     "recent_commits": [
+      {
+        "hash": "49f97361c710049747688f36f83dcb7a192f58cc",
+        "short_hash": "49f9736",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T13:57:17+02:00",
+        "subject": "Add live project dashboard with WebGL STL viewer + Firebase Hosting"
+      },
       {
         "hash": "dc764b1f522be0530f62a2db18ad1b11725916a3",
         "short_hash": "dc764b1",
@@ -2732,8 +2494,8 @@
       "passed": 7,
       "failed": 0,
       "total": 7,
-      "duration_s": 0.906,
-      "checked_at": "2026-12-27T11:56:54Z",
+      "duration_s": 0.609,
+      "checked_at": "2026-12-27T12:26:48Z",
       "source_mtime": 1798193467.0473468
     }
   },
