@@ -4,18 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <title>Robot Arm 5-DOF — Control &amp; Status Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 <div class="shell">
@@ -44,11 +33,11 @@
     <button class="tab" data-tab="remote">🎮 שלט זרוע</button>
   </nav>
 
-  <!-- SHARED 3D VIEWER STAGE (shown in Overview & Remote!) -->
+  <!-- SHARED 3D VIEWER STAGE (shown in Overview & Remote) -->
   <section id="viewerSection" class="panel viewer-card">
     <div class="panel-head">
       <div class="head-title">
-        <h2 id="viewerTitle">🤖 הדמיית זרוע מחוברת (3D)</h2>
+        <h2 id="viewerTitle">🤖 זרוע רובוטית מחוברת (3D)</h2>
         <span class="badge-soft" id="viewerMeta">טוען מודלים…</span>
       </div>
       <div class="viewer-controls">
@@ -58,10 +47,10 @@
         <button class="chip" data-mode="stl/base_assembly_cutaway.stl">✂️ חתך</button>
         <button class="chip" data-mode="__all__">🧩 כל החלקים</button>
         <button class="chip" id="resetCamBtn" title="אפס מצלמה">🎯 מרכז</button>
-        <button class="chip" id="wireBtn" title="מצב Wireframe">▦ רשת</button>
       </div>
     </div>
     <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="viewer"></canvas>
       <div class="loader-overlay" id="viewerLoader">טוען קובצי STL…</div>
     </div>
   </section>
@@ -104,7 +93,7 @@
       <div class="panel-head">
         <h2>🖨️ חלקים להדפסה (Bambu Lab P2S — PLA)</h2>
         <div class="filters">
-          <button class="chip" data-pfilter="all">הכל</button>
+          <button class="chip active" data-pfilter="all">הכל</button>
           <button class="chip" data-pfilter="ready">STL מוכן</button>
           <button class="chip" data-pfilter="todo">ממתין להדפסה</button>
           <button class="chip primary" id="openAssembledBtn">🤖 פתח זרוע מחוברת</button>
@@ -165,6 +154,6 @@
 
   <footer class="foot">Robot Arm 5-DOF Hub • מתעדכן מ-<code>PROJECT_STATUS.md</code> ו-<code>hardware/cad/stl/</code></footer>
 </div>
-<script type="module" src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T12:33:56Z",
+  "generated_at": "2026-12-27T12:37:46Z",
   "project": {
     "name": "Robot Arm 5-DOF + Gripper (6x MG996R)",
     "description": "Desktop 5-DOF + Gripper robotic arm with 6x MG996R servos, PCA9685 PWM driver, LOLIN NodeMCU (ESP8266), parametric OpenSCAD PLA parts, and analytical FK/IK.",
@@ -1612,7 +1612,7 @@
         "raw_code": " M",
         "staged": false,
         "untracked": false,
-        "path": "dashboard/static/styles.css"
+        "path": "firebase.json"
       },
       {
         "status": "??",
@@ -2261,6 +2261,13 @@
     ],
     "recent_commits": [
       {
+        "hash": "6d984ae00f52482df259e0b97b41d50a457f1f4e",
+        "short_hash": "6d984ae",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T14:34:19+02:00",
+        "subject": "Upgrade dashboard UI & Three.js studio 3D kinematic STL viewer"
+      },
+      {
         "hash": "c149ff31c08aceed672ea2c7f8db277bc8aeba08",
         "short_hash": "c149ff3",
         "author": "Evyatar120p",
@@ -2508,8 +2515,8 @@
       "passed": 7,
       "failed": 0,
       "total": 7,
-      "duration_s": 0.593,
-      "checked_at": "2026-12-27T12:33:57Z",
+      "duration_s": 0.516,
+      "checked_at": "2026-12-27T12:37:47Z",
       "source_mtime": 1798193467.0473468
     }
   },
