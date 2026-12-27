@@ -1,352 +1,508 @@
-// Robot Arm 5-DOF Dashboard — Tabs, BOM, 3D Print/STL + Assembled WebGL Viewer + Remote UI.
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const STATUS_HE = { done: "הושלם", completed: "הושלם", in_progress: "בתהליך", todo: "לביצוע", pending: "ממתין", not_started: "לא התחיל", blocked: "חסום" };
-let state = null;
 
-// ---------------- Tabs ----------------
+let state = null;
+let lastGeneratedAt = null;
+let printFilter = "all";
+let currentTab = "overview";
+let currentMode = "__assembled__";
+let wireframe = false;
+
+// ---------------- Remote joint state (degrees) ----------------
+const JOINTS = [
+  { name: "בסיס (Ch 0)", min: 0, max: 180, val: 90 },
+  { name: "כתף (Ch 1)", min: 15, max: 165, val: 75 },
+  { name: "מרפק (Ch 2)", min: 15, max: 165, val: 110 },
+  { name: "שורש יד Pitch (Ch 3)", min: 0, max: 180, val: 80 },
+  { name: "שורש יד Roll (Ch 4)", min: 0, max: 180, val: 90 },
+  { name: "צבת Gripper (Ch 5)", min: 20, max: 140, val: 65 },
+];
+const PRESETS = {
+  home: [90, 90, 90, 90, 90, 65],
+  rest: [90, 45, 140, 110, 90, 35],
+  pick: [90, 65, 95, 125, 90, 125],
+  wave: [130, 70, 60, 100, 120, 50],
+};
+
+// ---------------- Three.js Studio Scene ----------------
+const wrap = $("canvasWrap");
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000);
+camera.position.set(220, 210, 260);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+wrap.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI * 0.49;
+
+// Studio lighting + ground grid
+scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.9));
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+keyLight.position.set(180, 320, 220);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.6);
+rimLight.position.set(-220, 160, -180);
+scene.add(rimLight);
+
+const grid = new THREE.GridHelper(460, 23, 0x263b5e, 0x152238);
+scene.add(grid);
+
+const rootGroup = new THREE.Group();
+scene.add(rootGroup);
+
+// Kinematic rig handles for live animation in __assembled__ mode
+let rig = null;
+
+function resizeRenderer() {
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  if (!w || !h) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+new ResizeObserver(resizeRenderer).observe(wrap);
+resizeRenderer();
+
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+
+// ---------------- STL Loader + Cache ----------------
+const stlLoader = new STLLoader();
+const geoCache = new Map();
+function loadGeo(url) {
+  if (!geoCache.has(url)) {
+    geoCache.set(url, new Promise((res, rej) => {
+      stlLoader.load(url, (g) => { g.computeVertexNormals(); res(g); }, undefined, rej);
+    }));
+  }
+  return geoCache.get(url);
+}
+
+const MAT = {
+  base: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.25 }),
+  spacer: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.65 }),
+  turret: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.35, metalness: 0.2 }),
+  link1: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.42, metalness: 0.25 }),
+  link2: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4, metalness: 0.25 }),
+  accent: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.35 }),
+  claw: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.55 }),
+};
+
+function makeMesh(geo, mat) {
+  const m = new THREE.Mesh(geo, mat.clone());
+  m.material.wireframe = wireframe;
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function clearRoot() {
+  while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+  rig = null;
+}
+
+function frameObject(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  if (box.isEmpty()) return;
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z, 60);
+  controls.target.copy(center);
+  camera.position.set(center.x + maxDim * 1.15, center.y + maxDim * 0.85, center.z + maxDim * 1.25);
+  controls.update();
+}
+
+function applyRigAngles() {
+  if (!rig) return;
+  const rad = (deg) => (deg * Math.PI) / 180;
+  // Base yaw around Y (up)
+  rig.turret.rotation.y = rad(JOINTS[0].val - 90);
+  // Shoulder pitch around Z
+  rig.shoulder.rotation.z = rad(90 - JOINTS[1].val);
+  // Elbow pitch around Z
+  rig.elbow.rotation.z = rad(90 - JOINTS[2].val);
+  // Wrist pitch & roll
+  rig.wristPitch.rotation.z = rad(90 - JOINTS[3].val);
+  rig.wristRoll.rotation.y = rad(JOINTS[4].val - 90);
+  // Gripper spread
+  const open = (140 - JOINTS[5].val) / 120; // 0..1
+  rig.fingerL.position.z = 6 + open * 16;
+  rig.fingerR.position.z = -(6 + open * 16);
+}
+
+async function render3D(mode) {
+  if (!state) return;
+  currentMode = mode;
+  $("stlSelect").value = mode;
+  document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+  $("viewerLoader").classList.remove("done");
+
+  const byName = Object.fromEntries(stlList(true).map((a) => [a.name, a.url]));
+  clearRoot();
+  let count = 0;
+
+  try {
+    if (mode === "__assembled__") {
+      $("viewerTitle").textContent = "🤖 זרוע רובוטית מחוברת (קינמטיקה חיה)";
+      // Convert OpenSCAD Z-up meshes into Three.js Y-up via -PI/2 around X
+      const armRoot = new THREE.Group();
+
+      // 1. Base housing (Z: 0..66 -> Y: 0..66)
+      if (byName["base_housing.stl"]) {
+        const g = await loadGeo(byName["base_housing.stl"]);
+        const m = makeMesh(g, MAT.base);
+        m.rotation.x = -Math.PI / 2;
+        armRoot.add(m);
+        count++;
+      }
+      // 2. Bearing spacer inside base top
+      if (byName["bearing_spacer.stl"]) {
+        const g = await loadGeo(byName["bearing_spacer.stl"]);
+        const m = makeMesh(g, MAT.spacer);
+        m.rotation.x = -Math.PI / 2;
+        m.position.y = 50;
+        armRoot.add(m);
+        count++;
+      }
+      // 3. Rotating Turret Group (origin at base top Y=44.5 -> turret top at 108.5)
+      const turret = new THREE.Group();
+      turret.position.y = 44.5;
+      if (byName["turret_hub.stl"]) {
+        const g = await loadGeo(byName["turret_hub.stl"]);
+        const m = makeMesh(g, MAT.turret);
+        m.rotation.x = -Math.PI / 2;
+        turret.add(m);
+        count++;
+      }
+      armRoot.add(turret);
+
+      // 4. Shoulder Joint at top of turret (Y = +48 above turret base = 92.5 total)
+      const shoulder = new THREE.Group();
+      shoulder.position.set(0, 48, 0);
+      if (byName["shoulder_link.stl"]) {
+        const g = await loadGeo(byName["shoulder_link.stl"]);
+        // Link lies along +X (0..120), thickness Z (0..8) -> stand upright along +Y!
+        const m = makeMesh(g, MAT.link1);
+        m.rotation.z = Math.PI / 2;
+        m.position.z = -4;
+        shoulder.add(m);
+        count++;
+      }
+      turret.add(shoulder);
+
+      // 5. Elbow Joint at L1 = 120mm along shoulder (+Y)
+      const elbow = new THREE.Group();
+      elbow.position.set(0, 120, 8);
+      if (byName["elbow_link.stl"]) {
+        const g = await loadGeo(byName["elbow_link.stl"]);
+        const m = makeMesh(g, MAT.link2);
+        m.rotation.z = Math.PI / 2;
+        m.position.z = -4;
+        elbow.add(m);
+        count++;
+      }
+      shoulder.add(elbow);
+
+      // 6. Wrist Pitch + Roll at L2 = 110mm along elbow (+Y)
+      const wristPitch = new THREE.Group();
+      wristPitch.position.set(0, 110, 0);
+      const wristRoll = new THREE.Group();
+      wristPitch.add(wristRoll);
+      if (byName["servo_clevis_bracket.stl"]) {
+        const g = await loadGeo(byName["servo_clevis_bracket.stl"]);
+        const m = makeMesh(g, MAT.accent);
+        m.rotation.x = -Math.PI / 2;
+        wristRoll.add(m);
+        count++;
+      }
+      elbow.add(wristPitch);
+
+      // 7. Gripper fingers attached directly to wristRoll top (Y = 26)
+      const fingerL = new THREE.Group();
+      const fingerR = new THREE.Group();
+      fingerL.position.set(0, 26, 12);
+      fingerR.position.set(0, 26, -12);
+      if (byName["gripper_finger_left.stl"]) {
+        const g = await loadGeo(byName["gripper_finger_left.stl"]);
+        const m = makeMesh(g, MAT.claw);
+        m.rotation.z = Math.PI / 2;
+        m.position.z = -3;
+        fingerL.add(m);
+        count++;
+      }
+      if (byName["gripper_finger_right.stl"]) {
+        const g = await loadGeo(byName["gripper_finger_right.stl"]);
+        const m = makeMesh(g, MAT.claw);
+        m.rotation.z = Math.PI / 2;
+        m.position.z = -3;
+        fingerR.add(m);
+        count++;
+      }
+      wristRoll.add(fingerL, fingerR);
+
+      rootGroup.add(armRoot);
+      rig = { turret, shoulder, elbow, wristPitch, wristRoll, fingerL, fingerR };
+      applyRigAngles();
+      frameObject(rootGroup);
+      $("viewerMeta").textContent = `${count} חלקים מחוברים • גרור לסיבוב`;
+    } else if (mode === "__all__") {
+      $("viewerTitle").textContent = "🧩 כל חלקי ה-STL להדפסה";
+      const list = stlList(false);
+      const geos = await Promise.all(list.map((a) => loadGeo(a.url).catch(() => null)));
+      const cols = Math.ceil(Math.sqrt(list.length));
+      const palette = [MAT.base, MAT.turret, MAT.link1, MAT.link2, MAT.accent, MAT.spacer, MAT.claw];
+      let x = 0, z = 0, rowD = 0;
+      geos.forEach((g, i) => {
+        if (!g) return;
+        const m = makeMesh(g, palette[i % palette.length]);
+        m.rotation.x = -Math.PI / 2;
+        const box = new THREE.Box3().setFromObject(m);
+        const sz = box.getSize(new THREE.Vector3());
+        if (i && i % cols === 0) { x = 0; z += rowD + 24; rowD = 0; }
+        m.position.set(x - box.min.x, -box.min.y, z - box.min.z);
+        x += sz.x + 24;
+        rowD = Math.max(rowD, sz.z);
+        rootGroup.add(m);
+        count++;
+      });
+      frameObject(rootGroup);
+      $("viewerMeta").textContent = `${count} חלקים פרוסים`;
+    } else {
+      const item = stlList(true).find((a) => a.url === mode);
+      $("viewerTitle").textContent = `🔍 ${item ? item.name : mode}`;
+      const g = await loadGeo(mode);
+      const m = makeMesh(g, MAT.turret);
+      m.rotation.x = -Math.PI / 2;
+      const box = new THREE.Box3().setFromObject(m);
+      const c = box.getCenter(new THREE.Vector3());
+      m.position.set(-c.x, -box.min.y, -c.z);
+      rootGroup.add(m);
+      frameObject(rootGroup);
+      $("viewerMeta").textContent = `${Math.round(g.attributes.position.count / 3).toLocaleString()} משולשים`;
+    }
+  } catch (e) {
+    $("viewerMeta").textContent = "שגיאה בטעינת STL";
+    console.error(e);
+  } finally {
+    $("viewerLoader").classList.add("done");
+  }
+}
+
+// ---------------- Tabs & Navigation ----------------
 function switchTab(name) {
+  currentTab = name;
   document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   document.querySelectorAll(".view-tab").forEach((m) => m.classList.toggle("active", m.id === "tab-" + name));
-  if (name === "overview") requestAnimationFrame(draw);
+  // Show the live 3D viewer on Overview and Remote tabs!
+  const show3d = name === "overview" || name === "remote";
+  $("viewerSection").classList.toggle("hidden", !show3d);
+  if (show3d) {
+    if (name === "remote" && currentMode !== "__assembled__") render3D("__assembled__");
+    requestAnimationFrame(resizeRenderer);
+  }
 }
 $("tabs").addEventListener("click", (e) => {
   const b = e.target.closest(".tab");
   if (b) switchTab(b.dataset.tab);
 });
 
-// ---------------- Data ----------------
-async function loadState() {
+function openInViewer(mode) {
+  switchTab("overview");
+  render3D(mode);
+  $("viewerSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ---------------- Data & Rendering ----------------
+function stlList(includePreview = false) {
+  const raw = state?.stl_assets;
+  const arr = Array.isArray(raw) ? raw : (raw?.files || raw?.assets || []);
+  const out = arr.map((a) => ({ name: a.file || a.filename || a.name, url: a.url || a.stl_url || "stl/" + (a.file || a.filename || a.name) })).filter((a) => a.name);
+  return includePreview ? out : out.filter((a) => !/cutaway|preview/i.test(a.name));
+}
+
+async function loadState(force = false) {
   try {
     const r = await fetch("data/state.json?t=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    state = await r.json();
-    render();
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    // Avoid rebuilding DOM if nothing changed (prevents UI stutter!)
+    if (!force && lastGeneratedAt && data.generated_at === lastGeneratedAt) return;
+    state = data;
+    lastGeneratedAt = data.generated_at;
+    renderUI();
+    if (!rootGroup.children.length) render3D(currentMode);
   } catch (e) {
     $("generated").textContent = "שגיאה בטעינת נתונים: " + e.message;
   }
 }
 
-function overallPct(s) {
-  const p = s.project || {};
-  let v = p.overall_progress_pct ?? p.progress_pct ?? s.overall_progress_pct;
-  if (v == null && s.components?.length) v = s.components.reduce((a, c) => a + (+c.progress_pct || 0), 0) / s.components.length;
-  return Math.round((+v || 0) * 10) / 10;
-}
-
-function render() {
+function renderUI() {
   const s = state;
-  const pct = overallPct(s);
+  const pct = Math.round((+(s.project?.overall_progress_pct ?? 0)) * 10) / 10;
   $("overallPct").textContent = pct + "%";
   $("ring").style.setProperty("--p", pct);
-  $("generated").textContent = "עודכן: " + new Date(s.generated_at || Date.now()).toLocaleString("he-IL");
+  $("generated").textContent = "מעודכן ל-" + new Date(s.generated_at || Date.now()).toLocaleString("he-IL");
 
   const subs = s.subsystems || [];
   const subName = Object.fromEntries(subs.map((x) => [x.id, x.name]));
   $("subsystems").innerHTML = subs.map((x) => `
-    <div class="card"><b>${esc(x.name)}</b>
-      <div class="muted">${x.component_count ?? ""} רכיבים • ${x.progress_pct ?? 0}%</div>
-      <div class="bar"><i style="width:${+x.progress_pct || 0}%"></i></div></div>`).join("");
+    <div class="card">
+      <div class="card-top"><b>${esc(x.name)}</b><span class="card-num">${x.progress_pct ?? 0}%</span></div>
+      <div class="muted">${x.component_count ?? 0} רכיבים</div>
+      <div class="bar"><i style="width:${+x.progress_pct || 0}%"></i></div>
+    </div>`).join("");
 
-  // Tab 2: Components in use (non-CAD)
+  // Activity
+  const acts = [...(s.activity?.activity_log || []), ...(s.activity?.recent_commits || [])];
+  $("actCount").textContent = `${acts.length} עדכונים`;
+  $("activity").innerHTML = acts.slice(0, 20).map((a) => {
+    const t = a.timestamp || a.date || "";
+    const msg = a.message || a.subject || a.text || "";
+    return `<li><div>${esc(msg)}</div><small>${esc(a.author || a.actor || "")}${t ? " • " + esc(new Date(t).toLocaleString("he-IL")) : ""}</small></li>`;
+  }).join("") || "<li class='muted'>אין פעילות</li>";
+
+  // Dropdown
+  const sel = $("stlSelect");
+  const assets = stlList(true);
+  sel.innerHTML =
+    `<option value="__assembled__">🤖 זרוע מחוברת (הכל יחד)</option>` +
+    `<option value="__all__">🧩 כל החלקים פרוסים</option>` +
+    assets.map((a) => `<option value="${esc(a.url)}">${esc(a.name)}</option>`).join("");
+  sel.value = currentMode;
+
+  // Subsystems filter for Tab 2
   const inUseSubs = subs.filter((x) => x.id !== "cad_print");
   const f = $("subFilter"), curF = f.value;
   f.innerHTML = `<option value="">כל הקטגוריות</option>` + inUseSubs.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("");
   f.value = curF;
 
-  const inUse = (s.components || []).filter((c) => c.subsystem !== "cad_print" && (!f.value || c.subsystem === f.value));
-  $("inUseBody").innerHTML = inUse.map((c) => `
+  renderInUse(subName);
+  renderPrinting();
+}
+
+function renderInUse(subName) {
+  const q = $("inUseSearch").value.trim().toLowerCase();
+  const sf = $("subFilter").value;
+  const rows = (state.components || []).filter((c) =>
+    c.subsystem !== "cad_print" &&
+    (!sf || c.subsystem === sf) &&
+    (!q || (c.name + " " + (c.notes || "")).toLowerCase().includes(q))
+  );
+  $("inUseBody").innerHTML = rows.map((c) => `
     <tr>
       <td><b>${esc(c.name)}</b></td>
       <td>${c.qty ?? 1}</td>
-      <td>${esc(subName[c.subsystem] || c.subsystem)}</td>
+      <td class="muted">${esc(subName[c.subsystem] || c.subsystem)}</td>
       <td><span class="st ${esc(c.status)}">${esc(STATUS_HE[c.status] || c.status)}</span></td>
-      <td><div class="bar" style="margin:0;min-width:70px"><i style="width:${+c.progress_pct || 0}%"></i></div><small>${c.progress_pct ?? 0}%</small></td>
+      <td><div class="bar" style="margin:0;min-width:65px"><i style="width:${+c.progress_pct || 0}%"></i></div><small class="muted">${c.progress_pct ?? 0}%</small></td>
       <td class="muted">${esc(c.notes)}</td>
-    </tr>`).join("");
+    </tr>`).join("") || `<tr><td colspan="6" class="muted">לא נמצאו רכיבים תואמים</td></tr>`;
+}
 
-  // Tab 3: Printable parts & STL status
-  const cad = (s.components || []).filter((c) => c.subsystem === "cad_print");
+function renderPrinting() {
+  const cad = (state.components || []).filter((c) => c.subsystem === "cad_print");
   const stlReady = cad.filter((c) => c.stl_url).length;
-  const printed = cad.filter((c) => c.status === "done" || c.status === "completed").length;
+  const doneCnt = cad.filter((c) => c.status === "done" || c.status === "completed").length;
   $("printStats").innerHTML = `
-    <div class="card"><b>סה"כ פריטי CAD/הדפסה</b><div class="muted">${cad.length} פריטים</div></div>
-    <div class="card"><b>STL מוכן ומקושר</b><div class="muted">${stlReady} קבצים מוכנים לצפייה</div></div>
-    <div class="card"><b>הושלמו</b><div class="muted">${printed} / ${cad.length}</div></div>`;
+    <div class="card"><div class="muted">סה"כ חלקי CAD / הדפסה</div><div class="card-num">${cad.length}</div></div>
+    <div class="card"><div class="muted">קבצי STL מוכנים ומחוברים</div><div class="card-num">${stlReady}</div></div>
+    <div class="card"><div class="muted">הושלמו</div><div class="card-num">${doneCnt} / ${cad.length}</div></div>`;
 
-  $("printBody").innerHTML = cad.map((c) => `
-    <tr title="${esc(c.notes)}">
+  const rows = cad.filter((c) => {
+    if (printFilter === "ready") return Boolean(c.stl_url);
+    if (printFilter === "todo") return c.status !== "done" && c.status !== "completed";
+    return true;
+  });
+  document.querySelectorAll("[data-pfilter]").forEach((b) => b.classList.toggle("active", b.dataset.pfilter === printFilter));
+  $("printBody").innerHTML = rows.map((c) => `
+    <tr>
       <td><b>${esc(c.name)}</b></td>
       <td><span class="st ${esc(c.status)}">${esc(STATUS_HE[c.status] || c.status)}</span></td>
       <td>${c.stl_file ? `<code>${esc(c.stl_file)}</code>` : `<span class="muted">טרם יוצא</span>`}</td>
       <td class="muted">${esc(c.slicer_preset || "—")}</td>
-      <td><div class="bar" style="margin:0;min-width:70px"><i style="width:${+c.progress_pct || 0}%"></i></div><small>${c.progress_pct ?? 0}%</small></td>
-      <td>${c.stl_url ? `<button class="view" data-stl="${esc(c.stl_url)}">צפה ב-3D</button>` : "—"}</td>
+      <td><div class="bar" style="margin:0;min-width:65px"><i style="width:${+c.progress_pct || 0}%"></i></div><small class="muted">${c.progress_pct ?? 0}%</small></td>
+      <td>${c.stl_url ? `<button class="btn-3d" data-view-stl="${esc(c.stl_url)}">צפה ב-3D</button>` : "—"}</td>
     </tr>`).join("");
-
-  // Activity
-  const acts = Array.isArray(s.activity) ? s.activity : [...(s.activity?.activity_log || []), ...(s.activity?.recent_commits || [])];
-  $("activity").innerHTML = acts.slice(0, 25).map((a) => {
-    if (typeof a === "string") return `<li>${esc(a)}</li>`;
-    const t = a.timestamp || a.date || a.at || a.time || "";
-    const msg = a.message || a.subject || a.text || a.title || a.summary || JSON.stringify(a);
-    return `<li><div>${esc(msg)}</div><small>${esc(a.author || a.actor || a.owner || "")} ${t ? "• " + esc(new Date(t).toLocaleString("he-IL")) : ""}</small></li>`;
-  }).join("") || "<li class='muted'>אין פעילות</li>";
-
-  // STL Dropdown
-  const sel = $("stlSelect"), curStl = sel.value;
-  const assets = stlList(true);
-  sel.innerHTML =
-    `<option value="__assembled__">🤖 הרכבה מחוברת (כל הזרוע)</option>` +
-    `<option value="__all__">🧩 כל החלקים פרוסים (רשת)</option>` +
-    assets.map((a) => `<option value="${esc(a.url)}">${esc(a.name)}</option>`).join("");
-  sel.value = curStl && [...sel.options].some((o) => o.value === curStl) ? curStl : "__assembled__";
-  if (!viewer.loadedKey) showSelection();
 }
 
-function stlList(includePreview = false) {
-  const raw = state?.stl_assets;
-  const arr = Array.isArray(raw) ? raw : (raw?.files || raw?.assets || []);
-  const out = arr.map((a) => ({ name: a.file || a.filename || a.name, url: a.url || a.stl_url || "stl/" + (a.file || a.filename || a.name) })).filter((a) => a.name);
-  if (!out.length) (state?.components || []).forEach((c) => c.stl_url && out.push({ name: c.stl_file, url: c.stl_url }));
-  return includePreview ? out : out.filter((a) => !/cutaway|preview/i.test(a.name));
-}
-
-function openInViewer(mode) {
-  switchTab("overview");
-  const sel = $("stlSelect");
-  if ([...sel.options].some((o) => o.value === mode)) sel.value = mode;
-  showSelection();
-  $("viewer").scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-document.addEventListener("click", (e) => {
-  const v = e.target.closest("button.view");
-  if (v) return openInViewer(v.dataset.stl);
-  const m = e.target.closest("[data-mode]");
-  if (m) return openInViewer(m.dataset.mode);
-});
-$("openAssembledBtn").addEventListener("click", () => openInViewer("__assembled__"));
-$("stlSelect").addEventListener("change", showSelection);
-$("subFilter").addEventListener("change", render);
-
-// ---------------- STL Parsing ----------------
-function parseSTL(buf) {
-  const dv = new DataView(buf);
-  const n = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
-  if (84 + n * 50 === buf.byteLength) {
-    const pos = new Float32Array(n * 9), nor = new Float32Array(n * 9);
-    for (let i = 0; i < n; i++) {
-      const o = 84 + i * 50;
-      for (let v = 0; v < 3; v++) for (let k = 0; k < 3; k++) {
-        pos[i * 9 + v * 3 + k] = dv.getFloat32(o + 12 + v * 12 + k * 4, true);
-        nor[i * 9 + v * 3 + k] = dv.getFloat32(o + k * 4, true);
-      }
-    }
-    return fixNormals(pos, nor);
-  }
-  const txt = new TextDecoder().decode(buf);
-  const vs = [...txt.matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)].map((m) => [+m[1], +m[2], +m[3]]).flat();
-  const pos = new Float32Array(vs);
-  return fixNormals(pos, new Float32Array(pos.length));
-}
-function fixNormals(p, nm) {
-  for (let i = 0; i < p.length; i += 9) {
-    const ax = p[i + 3] - p[i], ay = p[i + 4] - p[i + 1], az = p[i + 5] - p[i + 2];
-    const bx = p[i + 6] - p[i], by = p[i + 7] - p[i + 1], bz = p[i + 8] - p[i + 2];
-    let x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx;
-    const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
-    for (let v = 0; v < 3; v++) { nm[i + v * 3] = x; nm[i + v * 3 + 1] = y; nm[i + v * 3 + 2] = z; }
-  }
-  return { pos: p, nor: nm };
-}
-
-// ---------------- WebGL Viewer ----------------
-const viewer = { meshes: [], yaw: 0.75, pitch: 0.45, dist: 320, center: [0, 0, 80], loadedKey: null };
-const canvas = $("viewer");
-const gl = canvas.getContext("webgl", { antialias: true });
-const VS = `attribute vec3 p;attribute vec3 n;uniform mat4 m;varying vec3 vn;void main(){vn=n;gl_Position=m*vec4(p,1.0);}`;
-const FS = `precision mediump float;varying vec3 vn;uniform vec3 c;void main(){vec3 l=normalize(vec3(0.4,0.8,0.6));float d=abs(dot(normalize(vn),l));gl_FragColor=vec4(c*(0.28+0.72*d),1.0);}`;
-let prog;
-if (gl) {
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
-} else $("viewerInfo").textContent = "WebGL לא נתמך בדפדפן זה";
-
-const COLORS = [[0.22, 0.74, 0.97], [0.96, 0.62, 0.04], [0.13, 0.77, 0.37], [0.93, 0.27, 0.6], [0.66, 0.55, 0.98], [0.98, 0.8, 0.2], [0.4, 0.9, 0.85], [0.95, 0.45, 0.3]];
-const cache = new Map();
-async function fetchMesh(url) {
-  if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(url + " " + r.status); return r.arrayBuffer(); }).then(parseSTL));
-  return cache.get(url);
-}
-function bbox(p) {
-  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < p.length; i += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[i + k]); mx[k] = Math.max(mx[k], p[i + k]); }
-  return { mn, mx };
-}
-
-// Assembled arm placement (centers each part in XY and stacks along Z / arm chain)
-const ASSEMBLED_SPEC = [
-  { file: "base_housing.stl", pos: [0, 0, 0], rotY: 0, color: [0.22, 0.74, 0.97] },
-  { file: "bearing_spacer.stl", pos: [0, 0, 48], rotY: 0, color: [0.96, 0.62, 0.04] },
-  { file: "turret_hub.stl", pos: [0, 0, 56], rotY: 0, color: [0.13, 0.77, 0.37] },
-  { file: "shoulder_link.stl", pos: [0, 0, 108], rotY: -Math.PI / 2, color: [0.66, 0.55, 0.98] },
-  { file: "elbow_link.stl", pos: [0, 0, 228], rotY: -Math.PI / 3, color: [0.98, 0.8, 0.2] },
-  { file: "servo_clevis_bracket.stl", pos: [92, 0, 282], rotY: 0, color: [0.93, 0.27, 0.6] },
-  { file: "gripper_finger_left.stl", pos: [122, 16, 290], rotY: 0, color: [0.4, 0.9, 0.85] },
-  { file: "gripper_finger_right.stl", pos: [122, -16, 290], rotY: 0, color: [0.4, 0.9, 0.85] },
-];
-
-function transformMesh(m, offset, rotY) {
-  const b = bbox(m.pos);
-  const cx = (b.mn[0] + b.mx[0]) / 2, cy = (b.mn[1] + b.mx[1]) / 2, z0 = b.mn[2];
-  const cr = Math.cos(rotY), sr = Math.sin(rotY);
-  const p = new Float32Array(m.pos.length), nm = new Float32Array(m.nor.length);
-  for (let i = 0; i < p.length; i += 3) {
-    const x = m.pos[i] - cx, y = m.pos[i + 1] - cy, z = m.pos[i + 2] - z0;
-    p[i] = x * cr + z * sr + offset[0];
-    p[i + 1] = y + offset[1];
-    p[i + 2] = -x * sr + z * cr + offset[2];
-    const nx = m.nor[i], ny = m.nor[i + 1], nz = m.nor[i + 2];
-    nm[i] = nx * cr + nz * sr; nm[i + 1] = ny; nm[i + 2] = -nx * sr + nz * cr;
-  }
-  return { pos: p, nor: nm };
-}
-
-async function showSelection() {
-  if (!gl || !state) return;
-  const v = $("stlSelect").value;
-  document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === v));
-  const key = v + "|" + (state.stl_assets?.length || 0);
-  viewer.loadedKey = key;
-  $("viewerInfo").textContent = "טוען מודלים…";
-
-  viewer.meshes.forEach((m) => { gl.deleteBuffer(m.pb); gl.deleteBuffer(m.nb); });
-  viewer.meshes = [];
-  const gmn = [Infinity, Infinity, Infinity], gmx = [-Infinity, -Infinity, -Infinity];
-  let tris = 0;
-
-  const pushMesh = (p, nor, color) => {
-    for (let j = 0; j < p.length; j += 3) for (let k = 0; k < 3; k++) {
-      gmn[k] = Math.min(gmn[k], p[j + k]); gmx[k] = Math.max(gmx[k], p[j + k]);
-    }
-    const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, p, gl.STATIC_DRAW);
-    const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, nor, gl.STATIC_DRAW);
-    viewer.meshes.push({ pb, nb, count: p.length / 3, color });
-    tris += p.length / 9;
-  };
-
-  if (v === "__assembled__") {
-    const byName = Object.fromEntries(stlList(true).map((a) => [a.name, a.url]));
-    const items = ASSEMBLED_SPEC.filter((s) => byName[s.file]);
-    const loaded = await Promise.all(items.map((s) => fetchMesh(byName[s.file]).catch(() => null)));
-    if (viewer.loadedKey !== key) return;
-    loaded.forEach((m, i) => {
-      if (!m || !m.pos.length) return;
-      const t = transformMesh(m, items[i].pos, items[i].rotY);
-      pushMesh(t.pos, t.nor, items[i].color);
-    });
-  } else {
-    const list = v === "__all__" ? stlList(false) : stlList(true).filter((a) => a.url === v);
-    const parsed = await Promise.all(list.map((a) => fetchMesh(a.url).catch(() => null)));
-    if (viewer.loadedKey !== key) return;
-    let cursor = 0, rowY = 0, rowH = 0;
-    const cols = Math.ceil(Math.sqrt(parsed.length));
-    parsed.forEach((m, i) => {
-      if (!m || !m.pos.length) return;
-      const b = bbox(m.pos), w = b.mx[0] - b.mn[0], d = b.mx[1] - b.mn[1];
-      if (i && i % cols === 0) { cursor = 0; rowY += rowH + 15; rowH = 0; }
-      const off = [cursor - b.mn[0], rowY - b.mn[1], -b.mn[2]];
-      cursor += w + 15; rowH = Math.max(rowH, d);
-      const p = new Float32Array(m.pos.length);
-      for (let j = 0; j < p.length; j += 3) for (let k = 0; k < 3; k++) p[j + k] = m.pos[j + k] + off[k];
-      pushMesh(p, m.nor, COLORS[i % COLORS.length]);
-    });
-  }
-
-  if (viewer.meshes.length) {
-    viewer.center = [0, 1, 2].map((k) => (gmn[k] + gmx[k]) / 2);
-    viewer.dist = Math.max(...[0, 1, 2].map((k) => gmx[k] - gmn[k])) * 1.65 || 200;
-  }
-  $("viewerInfo").textContent = `${viewer.meshes.length} חלקים • ${tris.toLocaleString()} משולשים • גרור לסיבוב, גלגלת לזום`;
-  draw();
-}
-
-function mul(a, b) { const o = new Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
-function draw() {
-  if (!gl || !canvas.clientWidth) return;
-  const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  gl.viewport(0, 0, w, h); gl.clearColor(0.04, 0.06, 0.12, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  const f = 1 / Math.tan(0.4), near = viewer.dist / 50, far = viewer.dist * 20, a = w / h;
-  const P = [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0];
-  const cy = Math.cos(viewer.yaw), sy = Math.sin(viewer.yaw), cp = Math.cos(viewer.pitch), sp = Math.sin(viewer.pitch);
-  const Rz = [cy, sy, 0, 0, -sy, cy, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-  const Rx = [1, 0, 0, 0, 0, sp, -cp, 0, 0, cp, sp, 0, 0, 0, 0, 1];
-  const [cx, cyy, cz] = viewer.center;
-  const T = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -cx, -cyy, -cz, 1];
-  const V = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -viewer.dist, 1];
-  const M = mul(P, mul(V, mul(Rx, mul(Rz, T))));
-  gl.uniformMatrix4fv(gl.getUniformLocation(prog, "m"), false, new Float32Array(M));
-  const pl = gl.getAttribLocation(prog, "p"), nl = gl.getAttribLocation(prog, "n");
-  for (const m of viewer.meshes) {
-    gl.uniform3fv(gl.getUniformLocation(prog, "c"), m.color);
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.enableVertexAttribArray(nl); gl.vertexAttribPointer(nl, 3, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, m.count);
-  }
-}
-let drag = null;
-canvas.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener("pointermove", (e) => {
-  if (!drag) return;
-  viewer.yaw += (e.clientX - drag[0]) * 0.01;
-  viewer.pitch = Math.max(-1.5, Math.min(1.5, viewer.pitch + (e.clientY - drag[1]) * 0.01));
-  drag = [e.clientX, e.clientY]; draw();
-});
-canvas.addEventListener("pointerup", () => (drag = null));
-canvas.addEventListener("wheel", (e) => { e.preventDefault(); viewer.dist *= e.deltaY > 0 ? 1.1 : 0.9; draw(); }, { passive: false });
-window.addEventListener("resize", draw);
-
-// ---------------- Remote Control UI (Simulation only) ----------------
-const JOINTS = ["בסיס (Ch 0)", "כתף (Ch 1)", "מרפק (Ch 2)", "שורש כף יד Pitch (Ch 3)", "שורש כף יד Roll (Ch 4)", "צבת Gripper (Ch 5)"];
-const angles = [90, 90, 90, 90, 90, 60];
-const PRESETS = { home: [90, 90, 90, 90, 90, 60], rest: [90, 35, 140, 110, 90, 30], pick: [90, 65, 85, 120, 90, 125] };
-
+// ---------------- Remote UI ----------------
 function initRemote() {
-  $("sliders").innerHTML = JOINTS.map((name, i) => `
+  $("sliders").innerHTML = JOINTS.map((j, i) => `
     <div class="jrow">
-      <span>${name}</span>
-      <input type="range" min="0" max="180" value="${angles[i]}" data-j="${i}" />
-      <b id="ang${i}">${angles[i]}°</b>
+      <span>${j.name}</span>
+      <input type="range" min="${j.min}" max="${j.max}" value="${j.val}" data-j="${i}" />
+      <b id="ang${i}">${j.val}°</b>
     </div>`).join("");
   updateCmd();
 }
 function updateCmd(stop = false) {
   const speed = +$("speedSlider").value;
   $("speedVal").textContent = speed + "°/s";
-  const payload = stop ? { cmd: "stop" } : { cmd: "move", angles: [...angles], speed };
+  const payload = stop ? { cmd: "stop" } : { cmd: "move", angles: JOINTS.map((j) => j.val), speed };
   $("cmdPreview").textContent = JSON.stringify(payload, null, 2);
 }
+
+// ---------------- Event Listeners ----------------
+$("refreshBtn").addEventListener("click", () => loadState(true));
+$("stlSelect").addEventListener("change", (e) => render3D(e.target.value));
+$("resetCamBtn").addEventListener("click", () => frameObject(rootGroup));
+$("wireBtn").addEventListener("click", () => {
+  wireframe = !wireframe;
+  $("wireBtn").classList.toggle("active", wireframe);
+  rootGroup.traverse((o) => { if (o.isMesh) o.material.wireframe = wireframe; });
+});
+$("openAssembledBtn").addEventListener("click", () => openInViewer("__assembled__"));
+$("inUseSearch").addEventListener("input", () => state && renderInUse(Object.fromEntries((state.subsystems || []).map((x) => [x.id, x.name]))));
+$("subFilter").addEventListener("change", () => state && renderInUse(Object.fromEntries((state.subsystems || []).map((x) => [x.id, x.name]))));
+
 $("sliders").addEventListener("input", (e) => {
   const j = e.target.dataset.j;
   if (j == null) return;
-  angles[j] = +e.target.value;
-  $("ang" + j).textContent = angles[j] + "°";
+  JOINTS[j].val = +e.target.value;
+  $("ang" + j).textContent = JOINTS[j].val + "°";
+  applyRigAngles();
   updateCmd();
 });
 $("speedSlider").addEventListener("input", () => updateCmd());
+
 document.addEventListener("click", (e) => {
-  const p = e.target.closest("[data-preset]");
-  if (!p) return;
-  if (p.dataset.preset === "stop") return updateCmd(true);
-  const arr = PRESETS[p.dataset.preset];
-  arr.forEach((v, i) => { angles[i] = v; document.querySelector(`[data-j="${i}"]`).value = v; $("ang" + i).textContent = v + "°"; });
-  updateCmd();
+  const v = e.target.closest("[data-view-stl]");
+  if (v) return openInViewer(v.dataset.viewStl);
+  const m = e.target.closest("[data-mode]");
+  if (m) return render3D(m.dataset.mode);
+  const pf = e.target.closest("[data-pfilter]");
+  if (pf) { printFilter = pf.dataset.pfilter; return state && renderPrinting(); }
+  const pr = e.target.closest("[data-preset]");
+  if (pr) {
+    if (pr.dataset.preset === "stop") return updateCmd(true);
+    PRESETS[pr.dataset.preset].forEach((v, i) => {
+      JOINTS[i].val = v;
+      document.querySelector(`[data-j="${i}"]`).value = v;
+      $("ang" + i).textContent = v + "°";
+    });
+    applyRigAngles();
+    updateCmd();
+  }
 });
 
 initRemote();
-loadState();
-setInterval(loadState, 15000);
+loadState(true);
+setInterval(() => loadState(false), 15000);

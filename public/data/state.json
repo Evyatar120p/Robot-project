@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T12:26:48Z",
+  "generated_at": "2026-12-27T12:33:56Z",
   "project": {
     "name": "Robot Arm 5-DOF + Gripper (6x MG996R)",
     "description": "Desktop 5-DOF + Gripper robotic arm with 6x MG996R servos, PCA9685 PWM driver, LOLIN NodeMCU (ESP8266), parametric OpenSCAD PLA parts, and analytical FK/IK.",
@@ -1591,6 +1591,13 @@
         "raw_code": " M",
         "staged": false,
         "untracked": false,
+        "path": "dashboard/project_state.json"
+      },
+      {
+        "status": "M",
+        "raw_code": " M",
+        "staged": false,
+        "untracked": false,
         "path": "dashboard/static/app.js"
       },
       {
@@ -2254,6 +2261,13 @@
     ],
     "recent_commits": [
       {
+        "hash": "c149ff31c08aceed672ea2c7f8db277bc8aeba08",
+        "short_hash": "c149ff3",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T14:27:06+02:00",
+        "subject": "Add 4-tab dashboard: Overview+Assembled 3D, Components In Use, 3D Printing/STL, Remote UI"
+      },
+      {
         "hash": "49f97361c710049747688f36f83dcb7a192f58cc",
         "short_hash": "49f9736",
         "author": "Evyatar120p",
@@ -2494,8 +2508,8 @@
       "passed": 7,
       "failed": 0,
       "total": 7,
-      "duration_s": 0.609,
-      "checked_at": "2026-12-27T12:26:48Z",
+      "duration_s": 0.593,
+      "checked_at": "2026-12-27T12:33:57Z",
       "source_mtime": 1798193467.0473468
     }
   },
