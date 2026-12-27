@@ -17,6 +17,8 @@ Full photographed inventory is documented in [robotic-arm-equipment-inventory-20
 ## Repository Structure
 ```text
 Robot-project/
+├── .agents/
+│   └── skills/                      # Project AI skills (openscad, 3d-printing)
 ├── docs/
 │   ├── SETUP_AND_WORKFLOW.md        # Complete post-pull setup, slicer presets, and workflow guide
 │   ├── wiring.md                    # Pinout, power wiring, and electrical safety guide
@@ -25,11 +27,12 @@ Robot-project/
 │   ├── calibration/servo_center/    # Bench test & 90° centering utility (before mounting horns)
 │   └── nodemcu_arm_controller/      # Main NodeMCU firmware (Web UI + smooth motion + Serial JSON)
 ├── hardware/
-│   ├── cad/                         # Parametric OpenSCAD models & exported STLs for PLA
+│   ├── cad/                         # Parametric OpenSCAD models & exported STLs/3MFs for PLA
 │   └── slicer/bambu_p2s/            # Ready-to-use Bambu Studio P2S process presets (.json)
 ├── software/
 │   ├── kinematics.py                # Analytical forward & inverse kinematics (FK / IK)
 │   └── test_kinematics.py           # Unit tests (pytest)
+├── PROJECT_STATUS.md                # Shared status, completed tasks & handoff board
 └── robotic-arm-equipment-inventory-2026-12-23-d0122a5e.pdf
 ```
 
