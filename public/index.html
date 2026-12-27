@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Robot Arm 5-DOF — Dashboard</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>🦾 Robot Arm 5-DOF</h1>
+    <small id="generated">טוען…</small>
+  </div>
+  <div class="overall">
+    <div class="ring" id="ring"><span id="overallPct">0%</span></div>
+  </div>
+</header>
+
+<section id="subsystems" class="grid"></section>
+
+<section class="split">
+  <div class="panel viewer-panel">
+    <div class="panel-head">
+      <h2>מציג STL תלת-ממדי</h2>
+      <select id="stlSelect"><option value="__all__">🔩 כל החלקים (תצוגה משולבת)</option></select>
+    </div>
+    <canvas id="viewer"></canvas>
+    <small id="viewerInfo" class="muted">גרור לסיבוב • גלגלת לזום</small>
+  </div>
+  <div class="panel">
+    <h2>פעילות אחרונה</h2>
+    <ul id="activity" class="activity"></ul>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>רכיבים</h2>
+    <select id="subFilter"><option value="">כל תתי-המערכות</option></select>
+  </div>
+  <table>
+    <thead><tr><th>רכיב</th><th>תת-מערכת</th><th>סטטוס</th><th>התקדמות</th><th>אחראי</th><th>3D</th></tr></thead>
+    <tbody id="components"></tbody>
+  </table>
+</section>
+
+<footer class="muted">מתעדכן אוטומטית כל 15 שניות • מקור: <code>dashboard/project_state.json</code></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

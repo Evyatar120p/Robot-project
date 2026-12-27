@@ -15,8 +15,12 @@
   - מודלים פרמטריים ב-OpenSCAD (`params.scad`, `base_turret.scad`, `arm_links.scad`, `enclosures.scad`).
   - פריסטים מוכנים ל-Bambu Studio P2S (`hardware/slicer/bambu_p2s/`).
   - ייצוא ראשוני ב-`hardware/cad/stl/`: `base_housing.stl`, `base_housing.3mf`, `bearing_spacer.stl`.
-- [x] **סקילים של הפרויקט (2026-12-27):** הותקנו סקילים ייעודיים ל-OpenSCAD ולהדפסת תלת-ממד תחת `.agents/skills/`.
+- [x] **סקילים של הפרויקט (2026-12-27):** הותקנו סקילים ייעודיים תחת `.agents/skills/` — CAD/הדפסה (`openscad`, `3d-printing`), קושחה/Embedded (`build-platformio`, `flash-platformio`, `serial-monitor`, `arduino-cli-skill`, `interface-and-bus-debugging`, `power-rail-design`), Firebase (`firebase-basics`, `firebase-hosting-basics`, `firebase-firestore`), ויזואליזציית 3D (`threejs-fundamentals`, `threejs-loaders`, `threejs-animation`), ורובוטיקה (`robotics-design-patterns`, `robot-bringup`, `physical-safety-protocol`).
 - [x] **סדר וארגון קבצים (2026-12-27):** נבדק עץ התיקיות ו-`.gitignore`, ועודכן `README.md`.
+- [x] **Firebase Project (2026-12-27):** הוקם פרויקט Firebase חדש בשם **`Robot Arm 5-DOF`** (Project ID: `robot-arm-5dof`) — מוכן ל-Firebase Hosting ולחיבור דומיין לאחר שהדשבורד יושלם.
+- [x] **Dashboard חי (2026-12-27):** https://robot-arm-5dof.web.app — סטטוס, תתי-מערכות, רכיבים, פעילות ומציג STL תלת-ממדי (WebGL).
+  - מקומי: `python dashboard/server.py` → http://127.0.0.1:8765
+  - **נוהל עדכון (חובה לכל סוכן בסוף משימה):** לעדכן קובץ זה → `python dashboard/sync_dashboard.py export-static --out public` → `firebase deploy --only hosting`.
 
 ---
 
@@ -50,6 +54,24 @@
 |---|---|---|
 | **`openscad`** | `.agents/skills/openscad/SKILL.md` | תכנון פרמטרי ב-OpenSCAD, ייצוא STL, תצוגה מקדימה ובדיקות הדפסתיות FDM |
 | **`3d-printing`** | `.agents/skills/3d-printing/SKILL.md` | תכנון מכני להדפסה: מרווחים (clearances), אינסרטים (heat-set inserts), הברגות, כיסי אומים ו-slicing |
+| **`build-platformio`** | `.agents/skills/build-platformio/SKILL.md` | בניית קושחת ESP8266/NodeMCU ב-PlatformIO |
+| **`flash-platformio`** | `.agents/skills/flash-platformio/SKILL.md` | צריבת קושחה ל-NodeMCU דרך PlatformIO |
+| **`serial-monitor`** | `.agents/skills/serial-monitor/SKILL.md` | ניטור ודיבוג תקשורת Serial / JSON מול ה-NodeMCU |
+| **`arduino-cli-skill`** | `.agents/skills/arduino-cli-skill/SKILL.md` | בנייה וצריבה של סקצ'ים (`servo_center.ino`) ב-Arduino CLI |
+| **`interface-and-bus-debugging`** | `.agents/skills/interface-and-bus-debugging/SKILL.md` | דיבוג אפיק I2C מול בקר ה-PCA9685 |
+| **`power-rail-design`** | `.agents/skills/power-rail-design/SKILL.md` | תכנון קו מתח 5V/10A, קבלי סינון ומניעת נפילות מתח (brownout) ל-6 סרוואים |
+| **`firebase-basics`** | `.agents/skills/firebase-basics/SKILL.md` | עבודה בסיסית והגדרות לפרויקט Firebase (`robot-arm-5dof`) |
+| **`firebase-hosting-basics`** | `.agents/skills/firebase-hosting-basics/SKILL.md` | פריסת הדשבורד של הזרוע ב-Firebase Hosting |
+| **`firebase-firestore`** | `.agents/skills/firebase-firestore/SKILL.md` | שמירת תנוחות (poses), מסלולים והגדרות ב-Firestore |
+| **`threejs-fundamentals`** | `.agents/skills/threejs-fundamentals/SKILL.md` | בניית סצנת 3D בדפדפן (Three.js) לדשבורד הזרוע |
+| **`threejs-loaders`** | `.agents/skills/threejs-loaders/SKILL.md` | טעינת מודלי STL/URDF של הזרוע בדפדפן |
+| **`threejs-animation`** | `.agents/skills/threejs-animation/SKILL.md` | אנימציה ותנועת מפרקים חיה ב-3D (Digital Twin) |
+| **`robotics-design-patterns`** | `.agents/skills/robotics-design-patterns/SKILL.md` | ארכיטקטורה ותבניות עיצוב לקינמטיקה ולולאות בקרה |
+| **`robot-bringup`** | `.agents/skills/robot-bringup/SKILL.md` | נוהל הפעלה ראשונית ואימות חומרה לזרוע |
+| **`physical-safety-protocol`** | `.agents/skills/physical-safety-protocol/SKILL.md` | פרוטוקול בטיחות פיזית להפעלת מנועים וסרוואים |
 
-### אינטגרציות אופציונליות להמשך (לא מותקנות כרגע)
-- **`DMontgomery40/mcp-3D-printer-server` (MCP):** שליטה וניטור ישיר של מדפסת Bambu Lab P2S (דורש הגדרת `mcp_config.json` עם IP מקומי, LAN Access Code ו-Serial Number).
+### אינטגרציות MCP וספריות מומלצות להמשך (אופציונלי)
+- **`DMontgomery40/bambu-printer-mcp`** / **`DMontgomery40/mcp-3D-printer-server` (MCP):** שליטה וניטור ישיר של מדפסת Bambu Lab P2S ברשת המקומית (דורש הגדרת `mcp_config.json` עם IP מקומי, LAN Access Code ו-Serial Number).
+- **`Adancurusul/serial-mcp-server` (MCP):** אוטומציה ושליחת פקודות JSON / קריאת טלמטריה מה-NodeMCU דרך USB-UART.
+- **`gannonh/firebase-mcp` (MCP):** ניהול Firestore/Auth/Storage ישירות מהסוכן עבור הדשבורד (`robot-arm-5dof`).
+- **ספריות קוד פתוח מומלצות:** `Phylliade/ikpy` (קינמטיקה בפייתון), `gkjohnson/urdf-loaders` + `gkjohnson/closed-chain-ik-js` (תצוגת 3D ו-IK בדפדפן).

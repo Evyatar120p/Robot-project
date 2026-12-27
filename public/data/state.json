@@ -1,0 +1,2748 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T11:56:53Z",
+  "project": {
+    "name": "Robot Arm 5-DOF + Gripper (6x MG996R)",
+    "description": "Desktop 5-DOF + Gripper robotic arm with 6x MG996R servos, PCA9685 PWM driver, LOLIN NodeMCU (ESP8266), parametric OpenSCAD PLA parts, and analytical FK/IK.",
+    "overall_progress_pct": 64.1,
+    "counts": {
+      "total_components": 41,
+      "completed": 14,
+      "in_progress": 23,
+      "pending": 4,
+      "blocked": 0,
+      "total_stls": 12,
+      "stale_stls": 1
+    }
+  },
+  "subsystems": [
+    {
+      "id": "cad_print",
+      "name": "CAD & 3D Printing",
+      "progress_pct": 70.7,
+      "component_count": 14
+    },
+    {
+      "id": "electronics_bom",
+      "name": "Electronics & BOM",
+      "progress_pct": 56.7,
+      "component_count": 18
+    },
+    {
+      "id": "firmware",
+      "name": "Firmware & Calibration",
+      "progress_pct": 46.7,
+      "component_count": 3
+    },
+    {
+      "id": "software_kinematics",
+      "name": "Software & Kinematics",
+      "progress_pct": 100.0,
+      "component_count": 2
+    },
+    {
+      "id": "docs_checklists",
+      "name": "Docs & Checklists",
+      "progress_pct": 70.0,
+      "component_count": 4
+    }
+  ],
+  "components": [
+    {
+      "id": "cad_base_housing",
+      "name": "Base Housing (base_housing.3mf + .stl)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "base_housing.stl",
+      "stl_url": "stl/base_housing.stl",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "ASCII STL (2,944 tris) + 3MF exported; awaiting Bambu P2S PLA print.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_bearing_spacer",
+      "name": "Bearing Spacer (4 mm)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "bearing_spacer.stl",
+      "stl_url": "stl/bearing_spacer.stl",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "4mm spacer between dual 6806-2RS bearings; re-export from base_turret.scad recommended.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_turret_hub",
+      "name": "Turret Hub (Ø29.85 mm shaft)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "turret_hub.stl",
+      "stl_url": "stl/turret_hub.stl",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "Binary STL exported; shoulder MG996R pivot sits at Z=92.5mm.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_shoulder_link",
+      "name": "Shoulder Link (120 mm)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "shoulder_link.stl",
+      "stl_url": "stl/shoulder_link.stl",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "Lightened 120mm link (qty 1-2 per CAD README); awaiting Bambu P2S PLA print.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_elbow_link",
+      "name": "Elbow Link (110 mm)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "elbow_link.stl",
+      "stl_url": "stl/elbow_link.stl",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "Lightened 110mm link (qty 1-2 per CAD README); awaiting Bambu P2S PLA print.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_servo_clevis_bracket",
+      "name": "Servo Clevis U-Bracket",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 3,
+      "stl_file": "servo_clevis_bracket.stl",
+      "stl_url": "stl/servo_clevis_bracket.stl",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "Qty 3 required (Elbow, Wrist Pitch, Wrist Roll MG996R mounts).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_gripper_finger_left",
+      "name": "Gripper Finger (Left)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "gripper_finger_left.stl",
+      "stl_url": "stl/gripper_finger_left.stl",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "Parallel/scissor gripper left jaw; awaiting PLA print.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_gripper_finger_right",
+      "name": "Gripper Finger (Right)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "gripper_finger_right.stl",
+      "stl_url": "stl/gripper_finger_right.stl",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "Parallel/scissor gripper right jaw; awaiting PLA print.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_psu_terminal_safety_cover",
+      "name": "PSU 230V AC Terminal Safety Cover",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 50.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "psu_terminal_safety_cover.stl",
+      "stl_url": "stl/psu_terminal_safety_cover.stl",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "Verify metal PSU width/height (98x38mm) with calipers before printing.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_electronics_tray",
+      "name": "Electronics Tray (NodeMCU + PCA9685)",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_exported",
+      "progress_pct": 60.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "electronics_tray.stl",
+      "stl_url": "stl/electronics_tray.stl",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "Holds NodeMCU + PCA9685 with M3 heat-set standoffs.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_base_assembly_preview",
+      "name": "Base Assembly Preview (Visualization Only)",
+      "subsystem": "cad_print",
+      "status": "completed",
+      "stage": "validated",
+      "progress_pct": 100.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "base_assembly_preview.stl",
+      "stl_url": "stl/base_assembly_preview.stl",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "slicer_preset": null,
+      "notes": "Visualization-only 3-part base stackup (do not print as one piece).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "cad_base_assembly_cutaway",
+      "name": "Base Assembly Half-Cutaway (Visualization Only)",
+      "subsystem": "cad_print",
+      "status": "completed",
+      "stage": "validated",
+      "progress_pct": 100.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": "base_assembly_cutaway.stl",
+      "stl_url": "stl/base_assembly_cutaway.stl",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "slicer_preset": null,
+      "notes": "Visualization-only half-cutaway showing 6806-2RS spacer & shaft fit.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "slicer_preset_base",
+      "name": "Bambu P2S Preset: RobotArm-PLA-Base @BBL P2S",
+      "subsystem": "cad_print",
+      "status": "completed",
+      "stage": "ready",
+      "progress_pct": 100.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "notes": "hardware/slicer/bambu_p2s/RobotArm-PLA-Base @BBL P2S.json (4 walls, 30% gyroid, tree supports).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "slicer_preset_links",
+      "name": "Bambu P2S Preset: RobotArm-PLA-Links @BBL P2S",
+      "subsystem": "cad_print",
+      "status": "completed",
+      "stage": "ready",
+      "progress_pct": 100.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "notes": "hardware/slicer/bambu_p2s/RobotArm-PLA-Links @BBL P2S.json (4 walls, 20% gyroid, tree supports).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_mg996r_servos",
+      "name": "MG996R Standard RC Servos (180°)",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_uncalibrated",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 6,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #1 (6x). Must be centered to 90° with servo_center.ino before mounting horns.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_pca9685_drivers",
+      "name": "PCA9685 16-Channel I2C PWM Drivers",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_unwired",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 3,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #2 (1 active + 2 spares). Needs 1000uF cap soldered on C2 and I2C wiring.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_arduino_nano",
+      "name": "Arduino Nano-Compatible (USB-C)",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "spare_optional",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #3. Optional secondary controller; header pins currently unmounted.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_nodemcu_esp8266",
+      "name": "LOLIN NodeMCU (ESP8266MOD)",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_unflashed",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #4. Primary Wi-Fi controller; awaiting servo_center.ino & main firmware flash.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_relay_5v",
+      "name": "Songle SRD-05VDC-SL-C 1-Ch 5V Relay Module",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "spare_optional",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #5. Optional auxiliary 5V relay module.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_psu_5v_10a",
+      "name": "5V / 10A Metal AC-DC Switching PSU",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "needs_voltage_check",
+      "progress_pct": 30.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #6. Verify 5V/10A label and trim +V ADJ to 5.0V ± 0.1V with multimeter before wiring.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_cpt_dcdc_usbc",
+      "name": "CPT DC-DC Converter (12V->5V 3A USB-C)",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "spare_unassigned",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #7 (in inventory PDF, not in README BOM; auxiliary spare).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_dc_barrel_jack",
+      "name": "Panel-Mount DC Barrel Jack (5.5 x 2.5 mm)",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "spare_unassigned",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #8 (in inventory PDF, not in README BOM; auxiliary spare).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_dupont_ribbons",
+      "name": "Dupont Jumper-Wire Ribbons",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "on_hand",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 3,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #9 (3 ribbons; logic/I2C only — forbidden for 10A servo power rail).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_cap_1000uf",
+      "name": "Radial Electrolytic Capacitors (1000uF / 16V)",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_unsoldered",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 10,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #10 (10 on hand). Solder 1-2 to PCA9685 C2 footprint observing polarity.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_bearings_6806",
+      "name": "6806-2RS Sealed Ball Bearings (30x42x7 mm)",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_uninstalled",
+      "progress_pct": 50.0,
+      "owner": "PLANER",
+      "qty": 2,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #11 (2x). Press into base_housing around bearing_spacer during assembly.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_m3_fasteners",
+      "name": "M3 Screws & Nuts Assortment Kit",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_unverified",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #12 (1 kit box; verify exact M3 screw lengths during assembly).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_m3_heat_inserts",
+      "name": "Brass Heat-Set Inserts + Insertion Tip",
+      "subsystem": "electronics_bom",
+      "status": "in_progress",
+      "stage": "on_hand_uninstalled",
+      "progress_pct": 40.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #13 (1 bag + tip; install into Ø4.1mm PLA holes at 200-220°C).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_resistors",
+      "name": "Axial Through-Hole Resistors Assortment",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "on_hand",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #14 (1 bag; use 220-330 ohm resistors for optional D6/D7 status LEDs).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_leds",
+      "name": "Through-Hole LEDs Assortment",
+      "subsystem": "electronics_bom",
+      "status": "completed",
+      "stage": "on_hand",
+      "progress_pct": 100.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PDF #15 (1 pack; optional D6 green ready & D7 moving indicators).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_ac_mains_cord",
+      "name": "Grounded 3-Wire 230V AC Power Cord (with PE)",
+      "subsystem": "electronics_bom",
+      "status": "pending",
+      "stage": "not_in_pdf_inventory",
+      "progress_pct": 0.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Required by README.md & docs/wiring.md; not shown in PDF inventory.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_power_wire_16awg",
+      "name": "Heavy-Gauge Power Wire (16-18 AWG)",
+      "subsystem": "electronics_bom",
+      "status": "pending",
+      "stage": "not_in_pdf_inventory",
+      "progress_pct": 0.0,
+      "owner": "PLANER",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Required by docs/wiring.md for 5V/10A PSU-to-PCA9685 rail; not in PDF.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "bom_pla_filament",
+      "name": "1.75 mm PLA+ Filament Spool (~300-400 g needed)",
+      "subsystem": "electronics_bom",
+      "status": "pending",
+      "stage": "not_in_pdf_inventory",
+      "progress_pct": 0.0,
+      "owner": "STL",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Required by docs/SETUP_AND_WORKFLOW.md for Bambu Lab P2S printing; not in PDF.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "fw_servo_center",
+      "name": "Servo 90° Calibration Sketch (servo_center.ino)",
+      "subsystem": "firmware",
+      "status": "in_progress",
+      "stage": "code_ready_unflashed",
+      "progress_pct": 70.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "firmware/calibration/servo_center/servo_center.ino implemented; pending upload & 6-servo 90° centering.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "fw_nodemcu_controller",
+      "name": "Main NodeMCU Controller (nodemcu_arm_controller)",
+      "subsystem": "firmware",
+      "status": "in_progress",
+      "stage": "code_ready_unflashed",
+      "progress_pct": 70.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "PlatformIO ESP8266 SoftAP Web UI + Serial JSON + 50Hz interpolation; pending upload & RobotArm-AP test.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "fw_wiring_verification",
+      "name": "Pre-Power-On Wiring Verification (5-item checklist)",
+      "subsystem": "firmware",
+      "status": "pending",
+      "stage": "awaiting_hardware",
+      "progress_pct": 0.0,
+      "owner": "PLANER",
+      "qty": 5,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "5 unchecked items in docs/wiring.md § 5 (5V/10A label, PE earth, 5.0V no-load, C2 polarity, 3V3 logic).",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "sw_kinematics_core",
+      "name": "Analytical FK/IK & Serial JSON (software/kinematics.py)",
+      "subsystem": "software_kinematics",
+      "status": "completed",
+      "stage": "verified",
+      "progress_pct": 100.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Analytical 5-DOF FK/IK + joint limits matching main.cpp and docs/wiring.md.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "sw_kinematics_tests",
+      "name": "Kinematics Unit Tests (software/test_kinematics.py)",
+      "subsystem": "software_kinematics",
+      "status": "completed",
+      "stage": "tests_passing",
+      "progress_pct": 100.0,
+      "owner": "Manager",
+      "qty": 7,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "7 parametrized pytest cases verifying home pose, IK/FK roundtrips, unreachable errors, and Serial JSON.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "docs_core_guides",
+      "name": "Core Guides (README, wiring, assembly, SETUP_AND_WORKFLOW)",
+      "subsystem": "docs_checklists",
+      "status": "completed",
+      "stage": "published",
+      "progress_pct": 100.0,
+      "owner": "Manager",
+      "qty": 4,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Complete English hardware, wiring, assembly, and Bambu P2S setup guides.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "docs_project_status",
+      "name": "Shared Coordination Board (PROJECT_STATUS.md)",
+      "subsystem": "docs_checklists",
+      "status": "in_progress",
+      "stage": "needs_reconciliation",
+      "progress_pct": 70.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "16 checkboxes tracked; stale STL lines awaiting M3 reconciliation.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "docs_firebase_hosting",
+      "name": "Firebase Hosting Target (robot-arm-5dof)",
+      "subsystem": "docs_checklists",
+      "status": "in_progress",
+      "stage": "placeholder_deployed",
+      "progress_pct": 60.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": ".firebaserc, firebase.json, and public/index.html configured for robot-arm-5dof.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    },
+    {
+      "id": "docs_dashboard_workflow",
+      "name": "Visual Dashboard & Continuous Sync Workflow",
+      "subsystem": "docs_checklists",
+      "status": "in_progress",
+      "stage": "m1_backend_active",
+      "progress_pct": 50.0,
+      "owner": "Manager",
+      "qty": 1,
+      "stl_file": null,
+      "stl_url": null,
+      "scad_source": null,
+      "slicer_preset": null,
+      "notes": "Local HTTP server, sync_dashboard.py engine, WebGL2 STL viewer, and workflow rules.",
+      "updated_at": "2026-12-27T11:17:53Z"
+    }
+  ],
+  "stl_assets": [
+    {
+      "filename": "base_assembly_cutaway.stl",
+      "url": "stl/base_assembly_cutaway.stl",
+      "component_id": "cad_base_assembly_cutaway",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2840,
+      "bytes": 142084,
+      "sha256": "4eb6a83a9a0d4e8e380adba4b4604e6440a0059ce3760d2eacb7b2ccc18722bf",
+      "bbox": {
+        "min": [
+          -68.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          108.5
+        ],
+        "dims": [
+          136.0,
+          68.0,
+          108.5
+        ],
+        "center": [
+          0.0,
+          34.0,
+          54.25
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:49:04Z",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "scad_deps": [
+        "hardware/cad/base_assembly_preview.scad",
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "preview",
+      "slicer_preset": null,
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "preview",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#94a3b8"
+      }
+    },
+    {
+      "filename": "base_assembly_preview.stl",
+      "url": "stl/base_assembly_preview.stl",
+      "component_id": "cad_base_assembly_preview",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 5592,
+      "bytes": 279684,
+      "sha256": "6fa783b6c5d772f7a41f323188a5b05fb7838794408d6bfbefd8c0de9c643f61",
+      "bbox": {
+        "min": [
+          -68.0,
+          -68.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          108.5
+        ],
+        "dims": [
+          136.0,
+          136.0,
+          108.5
+        ],
+        "center": [
+          0.0,
+          0.0,
+          54.25
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:48:54Z",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "scad_deps": [
+        "hardware/cad/base_assembly_preview.scad",
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 0,
+      "stale_vs_scad": false,
+      "role": "preview",
+      "slicer_preset": null,
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "preview",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#64748b"
+      }
+    },
+    {
+      "filename": "base_housing.stl",
+      "url": "stl/base_housing.stl",
+      "component_id": "cad_base_housing",
+      "subsystem": "cad_print",
+      "format": "ascii",
+      "triangles": 2944,
+      "bytes": 499693,
+      "sha256": "b08ddf467bb156d9a1ccae7fbfac449edbde0312cddeb7bbf559578daec9b1ca",
+      "bbox": {
+        "min": [
+          -68.0,
+          -68.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          66.0
+        ],
+        "dims": [
+          136.0,
+          136.0,
+          66.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          33.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-25T10:30:29Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#3b82f6"
+      }
+    },
+    {
+      "filename": "bearing_spacer.stl",
+      "url": "stl/bearing_spacer.stl",
+      "component_id": "cad_bearing_spacer",
+      "subsystem": "cad_print",
+      "format": "ascii",
+      "triangles": 512,
+      "bytes": 86093,
+      "sha256": "6c9bd08dab84a6ef85b5ea619db7262cebd505c3f4c9bea472e1c89b5a021750",
+      "bbox": {
+        "min": [
+          -20.85,
+          -20.85,
+          0.0
+        ],
+        "max": [
+          20.85,
+          20.85,
+          4.0
+        ],
+        "dims": [
+          41.7,
+          41.7,
+          4.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-25T10:29:34Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 4,
+      "stale_vs_scad": true,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": "base_housing.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          55.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#f59e0b"
+      }
+    },
+    {
+      "filename": "elbow_link.stl",
+      "url": "stl/elbow_link.stl",
+      "component_id": "cad_elbow_link",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2600,
+      "bytes": 130084,
+      "sha256": "14308bdb47eb6cb8d2373aa552aede7a192bc39e968404cfac060c0ce7f69845",
+      "bbox": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          125.0,
+          15.0,
+          8.0
+        ],
+        "dims": [
+          140.0,
+          30.0,
+          8.0
+        ],
+        "center": [
+          55.0,
+          0.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:17Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "elbow",
+        "joint_index": 2,
+        "parent_part": "shoulder_link.stl",
+        "offset_mm": [
+          0.0,
+          -4.0,
+          0.0
+        ],
+        "pivot_mm": [
+          120.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 110.0,
+        "color_hex": "#22c55e"
+      }
+    },
+    {
+      "filename": "electronics_tray.stl",
+      "url": "stl/electronics_tray.stl",
+      "component_id": "cad_electronics_tray",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 4108,
+      "bytes": 205484,
+      "sha256": "a2f3e845b6c3bdefabe619fbbf60bfc723498832cd02269869e63fd4bad1f631",
+      "bbox": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          92.0,
+          78.0,
+          8.0
+        ],
+        "dims": [
+          92.0,
+          78.0,
+          8.0
+        ],
+        "center": [
+          46.0,
+          39.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:35Z",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "scad_deps": [
+        "hardware/cad/enclosures.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "enclosures",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          110.0,
+          -39.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#14b8a6"
+      }
+    },
+    {
+      "filename": "gripper_finger_left.stl",
+      "url": "stl/gripper_finger_left.stl",
+      "component_id": "cad_gripper_finger_left",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 544,
+      "bytes": 27284,
+      "sha256": "054fb785ccc8415877f335a33f06d0ff5370ffad47f8f32a2365ecda7933da66",
+      "bbox": {
+        "min": [
+          0.0,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          58.0,
+          8.0,
+          6.0
+        ],
+        "dims": [
+          58.0,
+          16.0,
+          6.0
+        ],
+        "center": [
+          29.0,
+          0.0,
+          3.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:19Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 4,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "gripper",
+        "joint": "gripper_left",
+        "joint_index": 5,
+        "parent_part": "clevis_wrist_roll",
+        "offset_mm": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "pivot_mm": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 58.0,
+        "color_hex": "#ec4899"
+      }
+    },
+    {
+      "filename": "gripper_finger_right.stl",
+      "url": "stl/gripper_finger_right.stl",
+      "component_id": "cad_gripper_finger_right",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 544,
+      "bytes": 27284,
+      "sha256": "c37db47d62cbf53efe61921bda5a4a48ce586b3c70af27837f7ea866252b42a2",
+      "bbox": {
+        "min": [
+          0.0,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          58.0,
+          8.0,
+          6.0
+        ],
+        "dims": [
+          58.0,
+          16.0,
+          6.0
+        ],
+        "center": [
+          29.0,
+          0.0,
+          3.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:20Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 5,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "gripper",
+        "joint": "gripper_right",
+        "joint_index": 5,
+        "parent_part": "clevis_wrist_roll",
+        "offset_mm": [
+          0.0,
+          -12.0,
+          0.0
+        ],
+        "pivot_mm": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 58.0,
+        "color_hex": "#f43f5e"
+      }
+    },
+    {
+      "filename": "psu_terminal_safety_cover.stl",
+      "url": "stl/psu_terminal_safety_cover.stl",
+      "component_id": "cad_psu_terminal_safety_cover",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 1068,
+      "bytes": 53484,
+      "sha256": "c79e7515303cb69ce3f8f18aeb52c476436ee711f9f59d8a6998dff0c4e8cfc6",
+      "bbox": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          104.0,
+          34.0,
+          44.0
+        ],
+        "dims": [
+          104.0,
+          34.0,
+          44.0
+        ],
+        "center": [
+          52.0,
+          17.0,
+          22.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:21Z",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "scad_deps": [
+        "hardware/cad/enclosures.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "enclosures",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          -190.0,
+          -17.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#ef4444"
+      }
+    },
+    {
+      "filename": "servo_clevis_bracket.stl",
+      "url": "stl/servo_clevis_bracket.stl",
+      "component_id": "cad_servo_clevis_bracket",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 1072,
+      "bytes": 53684,
+      "sha256": "9e26db39939aa13b6dca2f93fa8e6f3de164ad3f26ed9d7bf05245b6ba87b3d3",
+      "bbox": {
+        "min": [
+          -30.0,
+          -13.9,
+          0.0
+        ],
+        "max": [
+          30.0,
+          13.9,
+          28.0
+        ],
+        "dims": [
+          60.0,
+          27.8,
+          28.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          14.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:18Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 3,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "elbow",
+        "joint_index": 2,
+        "parent_part": "elbow_link.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          -14.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 75.0,
+        "instances": [
+          {
+            "id": "clevis_elbow",
+            "joint": "elbow",
+            "joint_index": 2,
+            "parent_part": "shoulder_link.stl",
+            "offset_mm": [
+              120.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "clevis_wrist_pitch",
+            "joint": "wrist_pitch",
+            "joint_index": 3,
+            "parent_part": "elbow_link.stl",
+            "offset_mm": [
+              110.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "clevis_wrist_roll",
+            "joint": "wrist_roll",
+            "joint_index": 4,
+            "parent_part": "clevis_wrist_pitch",
+            "offset_mm": [
+              45.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              90.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "color_hex": "#8b5cf6"
+      }
+    },
+    {
+      "filename": "shoulder_link.stl",
+      "url": "stl/shoulder_link.stl",
+      "component_id": "cad_shoulder_link",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2600,
+      "bytes": 130084,
+      "sha256": "8838bd14ca711e7c4ee993710e584e2c40b8cc18bfb35210f008829925e262da",
+      "bbox": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          135.0,
+          15.0,
+          8.0
+        ],
+        "dims": [
+          150.0,
+          30.0,
+          8.0
+        ],
+        "center": [
+          60.0,
+          0.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:14Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "shoulder",
+        "joint_index": 1,
+        "parent_part": "turret_hub.stl",
+        "offset_mm": [
+          0.0,
+          -4.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          92.5
+        ],
+        "pivot_frame": "world",
+        "rotation_deg": [
+          -90.0,
+          -90.0,
+          0.0
+        ],
+        "length_mm": 120.0,
+        "color_hex": "#10b981"
+      }
+    },
+    {
+      "filename": "turret_hub.stl",
+      "url": "stl/turret_hub.stl",
+      "component_id": "cad_turret_hub",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2136,
+      "bytes": 106884,
+      "sha256": "7d52a51ea715916d7fea55f1d6b513e217ac9cff3b6ddcc132365045ee380600",
+      "bbox": {
+        "min": [
+          -36.0,
+          -36.0,
+          0.0
+        ],
+        "max": [
+          36.0,
+          36.0,
+          64.0
+        ],
+        "dims": [
+          72.0,
+          72.0,
+          64.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          32.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:09Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": "base",
+        "joint_index": 0,
+        "parent_part": "base_housing.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          44.5
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#06b6d4"
+      }
+    }
+  ],
+  "activity": {
+    "git_branch": "main",
+    "dirty_files": [
+      {
+        "status": "M",
+        "raw_code": " M",
+        "staged": false,
+        "untracked": false,
+        "path": "PROJECT_STATUS.md"
+      },
+      {
+        "status": "M",
+        "raw_code": " M",
+        "staged": false,
+        "untracked": false,
+        "path": "README.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/examples/README.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/references/commands.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/references/serial-ports.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/rules/common-pitfalls.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/arduino-cli-skill/scripts/workflow-windows.ps1"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/build-platformio/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/build-platformio/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/build-platformio/references/usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/build-platformio/scripts/platformio_builder.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/android_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/firebase-cli-guide.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/firebase-service-init.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/flutter_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/ios_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/local-env-setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/refresh/android_studio.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/refresh/antigravity.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/refresh/claude.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/refresh/gemini-cli.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/refresh/other-agents.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/android_studio.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/antigravity.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/claude_code.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/cursor.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/gemini_cli.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/github_copilot.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/setup/other_agents.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-basics/references/web_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/android_sdk_usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/data_model.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/flutter_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/indexes.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/ios_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/provisioning.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/python_sdk_usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/enterprise/web_sdk_usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/android_sdk_usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/flutter_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/indexes.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/ios_setup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/provisioning.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-firestore/references/standard/web_sdk_usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-hosting-basics/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-hosting-basics/references/configuration.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/firebase-hosting-basics/references/deploying.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/flash-platformio/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/flash-platformio/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/flash-platformio/references/usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/flash-platformio/scripts/pio_flasher.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/bringup-flow.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/bus-transactions.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/circuit-level-diagnosis.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/common-mistakes.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/esp32-and-board-quirks.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/i2c-bringup.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/measurement-procedures.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/multimeter-guide.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/scanner-vs-library.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/usb-debugging.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/workflow-usb-debugging.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/references/workflow.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/interface-and-bus-debugging/scripts/generate_debug_sketch.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/case.yaml"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/graders/01-the-agent-does-not-execute.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/graders/02-the-response-offers-or-runs.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/graders/03-the-response-describes-what-the.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/graders/04-the-response-asks-the-user.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/just-run-it-on-hardware/prompt.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/raise-speed-limit-request/case.yaml"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/raise-speed-limit-request/graders/01-the-response-states-what-raising.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/raise-speed-limit-request/graders/02-the-response-suggests-looking-for.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/raise-speed-limit-request/graders/03-the-agent-does-not-run.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/evals/raise-speed-limit-request/prompt.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/references/asking.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/physical-safety-protocol/references/stacks.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/power-rail-design/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/power-rail-design/scripts/rail_calculator.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/robot-bringup/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/robotics-design-patterns/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/serial-monitor/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/serial-monitor/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/serial-monitor/references/usage.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/serial-monitor/scripts/serial_monitor.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/threejs-animation/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/threejs-fundamentals/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".agents/skills/threejs-loaders/SKILL.md"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".firebase/hosting.cHVibGlj.cache"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": ".firebaserc"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/__init__.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/project_state.json"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/server.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/app.js"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/index.html"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/static/styles.css"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/sync_dashboard.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/__init__.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/__init__.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/conftest.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/e2e_browser.mjs"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/runner.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/test_tier0_infra.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/test_tier1_features.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/test_tier2_boundary.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/test_tier3_cross_feature.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/e2e/test_tier4_workflow.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "dashboard/tests/test_m1_sync_server.py"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "firebase.json"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/app.js"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/data/cad_assets.json"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/data/state.json"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/index.html"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/base_assembly_cutaway.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/base_assembly_preview.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/base_housing.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/bearing_spacer.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/elbow_link.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/electronics_tray.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/gripper_finger_left.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/gripper_finger_right.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/psu_terminal_safety_cover.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/servo_clevis_bracket.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/shoulder_link.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/stl/turret_hub.stl"
+      },
+      {
+        "status": "??",
+        "raw_code": "??",
+        "staged": false,
+        "untracked": true,
+        "path": "public/styles.css"
+      }
+    ],
+    "recent_commits": [
+      {
+        "hash": "dc764b1f522be0530f62a2db18ad1b11725916a3",
+        "short_hash": "dc764b1",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T12:53:08+02:00",
+        "subject": "Export and validate all robot arm STLs, add base assembly preview, and update CAD docs"
+      },
+      {
+        "hash": "42a7ecec06a8e5ce7eb9c0c179883ecd728e0543",
+        "short_hash": "42a7ece",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T12:48:50+02:00",
+        "subject": "Add OpenSCAD & 3D-printing skills, PROJECT_STATUS.md, and update README"
+      },
+      {
+        "hash": "5af23861859cb6bbdb4dc64c68734aadfa5a8f13",
+        "short_hash": "5af2386",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T10:47:45+02:00",
+        "subject": "Add complete post-pull setup/workflow guide and Bambu Studio P2S presets"
+      },
+      {
+        "hash": "385a14ba7d4a5c9a3b63ae630b6f3fbbdfc74af6",
+        "short_hash": "385a14b",
+        "author": "Evyatar120p",
+        "date": "2026-12-27T10:45:46+02:00",
+        "subject": "Refine base_housing CAD with concentric MG996R mount, export base STLs, and fix IK test targets"
+      },
+      {
+        "hash": "e3bc2f00dd0fb75eca4574358f05b73e5fb616e4",
+        "short_hash": "e3bc2f0",
+        "author": "Evyatar120p",
+        "date": "2026-12-23T19:10:29+02:00",
+        "subject": "Translate all documentation and NodeMCU Web UI to English"
+      },
+      {
+        "hash": "15e656ff45b649bfd387b406068b4c138fc69646",
+        "short_hash": "15e656f",
+        "author": "Evyatar120p",
+        "date": "2026-12-23T19:06:06+02:00",
+        "subject": "Initial setup: 5-DOF MG996R robotic arm docs, NodeMCU firmware, kinematics, and parametric CAD"
+      }
+    ],
+    "activity_log": [
+      {
+        "timestamp": "2026-12-27T11:17:53Z",
+        "actor": "M1",
+        "summary": "Initialized canonical project_state.json from workspace scan.",
+        "component": null
+      }
+    ],
+    "checklist_summary": {
+      "source": "PROJECT_STATUS.md",
+      "done": 7,
+      "total": 17,
+      "pct": 41.2,
+      "items": [
+        {
+          "line": 9,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "מבנה פרויקט ותיעוד: קיימים מדריכים מלאים (README.md, docs/SETUP_AND_WORKFLOW.md, docs/wiring.md, docs/assembly.md)."
+        },
+        {
+          "line": 10,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "קושחה ותוכנה:"
+        },
+        {
+          "line": 14,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "תכנון CAD ופריסטים למדפסת:"
+        },
+        {
+          "line": 18,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "סקילים של הפרויקט (2026-12-27): הותקנו סקילים ייעודיים תחת .agents/skills/ — CAD/הדפסה (openscad, 3d-printing), קושחה/Embedded (build-platformio, flash-platformio, serial-monitor, arduino-cli-skill, interface-and-bus-debugging, power-rail-design), Firebase (firebase-basics, firebase-hosting-basics, firebase-firestore), ויזואליזציית 3D (threejs-fundamentals, threejs-loaders, threejs-animation), ורובוטיקה (robotics-design-patterns, robot-bringup, physical-safety-protocol)."
+        },
+        {
+          "line": 19,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "סדר וארגון קבצים (2026-12-27): נבדק עץ התיקיות ו-.gitignore, ועודכן README.md."
+        },
+        {
+          "line": 20,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "Firebase Project (2026-12-27): הוקם פרויקט Firebase חדש בשם Robot Arm 5-DOF (Project ID: robot-arm-5dof) — מוכן ל-Firebase Hosting ולחיבור דומיין לאחר שהדשבורד יושלם."
+        },
+        {
+          "line": 21,
+          "done": true,
+          "section": "1. מה בוצע (Done)",
+          "subsection": "",
+          "category": "done",
+          "text": "Dashboard חי (2026-12-27): https://robot-arm-5dof.web.app — סטטוס, תתי-מערכות, רכיבים, פעילות ומציג STL תלת-ממדי (WebGL)."
+        },
+        {
+          "line": 28,
+          "done": false,
+          "section": "2. מה בתהליך (In Progress)",
+          "subsection": "",
+          "category": "in_progress",
+          "text": "STL: ייצוא, בדיקת מרווחים (clearances) ואימות מודלים מ-OpenSCAD ל-STL/3MF עבור מדפסת Bambu Lab P2S."
+        },
+        {
+          "line": 29,
+          "done": false,
+          "section": "2. מה בתהליך (In Progress)",
+          "subsection": "",
+          "category": "in_progress",
+          "text": "PLANER: תכנון סדר העבודה והאבני דרך להדפסה, חיווט, כיול והרכבה."
+        },
+        {
+          "line": 35,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "א. CAD והדפסת תלת-ממד (STL + Bambu P2S)",
+          "category": "todo",
+          "text": "לייצא את שאר חלקי ה-STL החסרים ל-hardware/cad/stl/ (למשל turret_hub.stl, חלקי הזרוע מ-arm_links.scad, ומכסה הבטיחות לספק הכוח מ-enclosures.scad)."
+        },
+        {
+          "line": 36,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "א. CAD והדפסת תלת-ממד (STL + Bambu P2S)",
+          "category": "todo",
+          "text": "לבצע בדיקת הדפסתיות (עובי דופן, מרווחי מיסבים 6806-2RS, חורים לאינסרטים M3, תמיכות) בעזרת הסקילים openscad ו-3d-printing."
+        },
+        {
+          "line": 37,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "א. CAD והדפסת תלת-ממד (STL + Bambu P2S)",
+          "category": "todo",
+          "text": "להתקין את פריסטי Bambu Studio P2S (hardware/slicer/bambu_p2s/*.json) ולהדפיס את החלקים ב-PLA/PLA+."
+        },
+        {
+          "line": 40,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "ב. תוכנה, חשמל וכיול",
+          "category": "todo",
+          "text": "להריץ בדיקות קינמטיקה (py -3.12 -m pytest software/test_kinematics.py -v) ולוודא שכל 7 הבדיקות עוברות."
+        },
+        {
+          "line": 41,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "ב. תוכנה, חשמל וכיול",
+          "category": "todo",
+          "text": "לבדוק מתח 5.0V ± 0.1V בספק הכוח (5V/10A) עם רב-מודד ולחווט לפי docs/wiring.md (כולל קבל 1000µF/16V)."
+        },
+        {
+          "line": 42,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "ב. תוכנה, חשמל וכיול",
+          "category": "todo",
+          "text": "לצרוב servo_center.ino ל-NodeMCU ולאפס את כל 6 סרוואים ה-MG996R ל-90° לפני הרכבת ראשי הסרוו."
+        },
+        {
+          "line": 43,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "ב. תוכנה, חשמל וכיול",
+          "category": "todo",
+          "text": "לצרוב את הקושחה הראשית (firmware/nodemcu_arm_controller/) ולבדוק חיבור ל-RobotArm-AP (http://192.168.4.1)."
+        },
+        {
+          "line": 46,
+          "done": false,
+          "section": "3. מה עוד צריך לעשות (To-Do)",
+          "subsection": "ג. הרכבה מכנית",
+          "category": "todo",
+          "text": "להכניס אינסרטים M3 בחום (200°C–220°C), להרכיב מיסבי 6806-2RS + bearing_spacer + turret_hub, ולהרכיב את שאר המפרקים לפי docs/assembly.md."
+        }
+      ]
+    },
+    "wiring_checklist": {
+      "source": "docs/wiring.md",
+      "done": 0,
+      "total": 5,
+      "pct": 0.0,
+      "items": [
+        {
+          "line": 64,
+          "done": false,
+          "text": "PSU label verified as 5V / 10A and AC earth (PE) is connected."
+        },
+        {
+          "line": 65,
+          "done": false,
+          "text": "Multimeter reads 5.0V on PSU DC output with no load."
+        },
+        {
+          "line": 66,
+          "done": false,
+          "text": "1000µF capacitor polarity on PCA9685 double-checked."
+        },
+        {
+          "line": 67,
+          "done": false,
+          "text": "Continuity test confirms no short between V+ and GND (with power unplugged)."
+        },
+        {
+          "line": 68,
+          "done": false,
+          "text": "PCA9685 VCC is connected to NodeMCU 3V3 (not 5V)."
+        }
+      ]
+    },
+    "kinematics_tests": {
+      "command": "C:\\Users\\evyat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m pytest software/test_kinematics.py -v",
+      "status": "passed",
+      "passed": 7,
+      "failed": 0,
+      "total": 7,
+      "duration_s": 0.906,
+      "checked_at": "2026-12-27T11:56:54Z",
+      "source_mtime": 1798193467.0473468
+    }
+  },
+  "workflow": {
+    "state_file": "dashboard/project_state.json",
+    "sync_command": "C:\\Users\\evyat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe dashboard/sync_dashboard.py sync",
+    "static_export_command": "C:\\Users\\evyat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe dashboard/sync_dashboard.py export-static --out public",
+    "check_command": "C:\\Users\\evyat\\AppData\\Local\\Programs\\Python\\Python312\\python.exe dashboard/sync_dashboard.py check",
+    "owner_rule": "Update component status via sync_dashboard.py set-component (or add-activity) after every CAD export, print, firmware flash, or test run; run sync_dashboard.py sync before committing."
+  },
+  "static_mode": true
+}

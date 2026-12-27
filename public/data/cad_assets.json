@@ -1,0 +1,878 @@
+{
+  "generated_at": "2026-12-27T11:56:53Z",
+  "static_mode": true,
+  "assets": [
+    {
+      "filename": "base_assembly_cutaway.stl",
+      "url": "stl/base_assembly_cutaway.stl",
+      "component_id": "cad_base_assembly_cutaway",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2840,
+      "bytes": 142084,
+      "sha256": "4eb6a83a9a0d4e8e380adba4b4604e6440a0059ce3760d2eacb7b2ccc18722bf",
+      "bbox": {
+        "min": [
+          -68.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          108.5
+        ],
+        "dims": [
+          136.0,
+          68.0,
+          108.5
+        ],
+        "center": [
+          0.0,
+          34.0,
+          54.25
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:49:04Z",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "scad_deps": [
+        "hardware/cad/base_assembly_preview.scad",
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "preview",
+      "slicer_preset": null,
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "preview",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#94a3b8"
+      }
+    },
+    {
+      "filename": "base_assembly_preview.stl",
+      "url": "stl/base_assembly_preview.stl",
+      "component_id": "cad_base_assembly_preview",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 5592,
+      "bytes": 279684,
+      "sha256": "6fa783b6c5d772f7a41f323188a5b05fb7838794408d6bfbefd8c0de9c643f61",
+      "bbox": {
+        "min": [
+          -68.0,
+          -68.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          108.5
+        ],
+        "dims": [
+          136.0,
+          136.0,
+          108.5
+        ],
+        "center": [
+          0.0,
+          0.0,
+          54.25
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:48:54Z",
+      "scad_source": "hardware/cad/base_assembly_preview.scad",
+      "scad_deps": [
+        "hardware/cad/base_assembly_preview.scad",
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 0,
+      "stale_vs_scad": false,
+      "role": "preview",
+      "slicer_preset": null,
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "preview",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#64748b"
+      }
+    },
+    {
+      "filename": "base_housing.stl",
+      "url": "stl/base_housing.stl",
+      "component_id": "cad_base_housing",
+      "subsystem": "cad_print",
+      "format": "ascii",
+      "triangles": 2944,
+      "bytes": 499693,
+      "sha256": "b08ddf467bb156d9a1ccae7fbfac449edbde0312cddeb7bbf559578daec9b1ca",
+      "bbox": {
+        "min": [
+          -68.0,
+          -68.0,
+          0.0
+        ],
+        "max": [
+          68.0,
+          68.0,
+          66.0
+        ],
+        "dims": [
+          136.0,
+          136.0,
+          66.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          33.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-25T10:30:29Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#3b82f6"
+      }
+    },
+    {
+      "filename": "bearing_spacer.stl",
+      "url": "stl/bearing_spacer.stl",
+      "component_id": "cad_bearing_spacer",
+      "subsystem": "cad_print",
+      "format": "ascii",
+      "triangles": 512,
+      "bytes": 86093,
+      "sha256": "6c9bd08dab84a6ef85b5ea619db7262cebd505c3f4c9bea472e1c89b5a021750",
+      "bbox": {
+        "min": [
+          -20.85,
+          -20.85,
+          0.0
+        ],
+        "max": [
+          20.85,
+          20.85,
+          4.0
+        ],
+        "dims": [
+          41.7,
+          41.7,
+          4.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-25T10:29:34Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 4,
+      "stale_vs_scad": true,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": "base_housing.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          55.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#f59e0b"
+      }
+    },
+    {
+      "filename": "elbow_link.stl",
+      "url": "stl/elbow_link.stl",
+      "component_id": "cad_elbow_link",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2600,
+      "bytes": 130084,
+      "sha256": "14308bdb47eb6cb8d2373aa552aede7a192bc39e968404cfac060c0ce7f69845",
+      "bbox": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          125.0,
+          15.0,
+          8.0
+        ],
+        "dims": [
+          140.0,
+          30.0,
+          8.0
+        ],
+        "center": [
+          55.0,
+          0.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:17Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "elbow",
+        "joint_index": 2,
+        "parent_part": "shoulder_link.stl",
+        "offset_mm": [
+          0.0,
+          -4.0,
+          0.0
+        ],
+        "pivot_mm": [
+          120.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 110.0,
+        "color_hex": "#22c55e"
+      }
+    },
+    {
+      "filename": "electronics_tray.stl",
+      "url": "stl/electronics_tray.stl",
+      "component_id": "cad_electronics_tray",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 4108,
+      "bytes": 205484,
+      "sha256": "a2f3e845b6c3bdefabe619fbbf60bfc723498832cd02269869e63fd4bad1f631",
+      "bbox": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          92.0,
+          78.0,
+          8.0
+        ],
+        "dims": [
+          92.0,
+          78.0,
+          8.0
+        ],
+        "center": [
+          46.0,
+          39.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:35Z",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "scad_deps": [
+        "hardware/cad/enclosures.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "enclosures",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          110.0,
+          -39.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#14b8a6"
+      }
+    },
+    {
+      "filename": "gripper_finger_left.stl",
+      "url": "stl/gripper_finger_left.stl",
+      "component_id": "cad_gripper_finger_left",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 544,
+      "bytes": 27284,
+      "sha256": "054fb785ccc8415877f335a33f06d0ff5370ffad47f8f32a2365ecda7933da66",
+      "bbox": {
+        "min": [
+          0.0,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          58.0,
+          8.0,
+          6.0
+        ],
+        "dims": [
+          58.0,
+          16.0,
+          6.0
+        ],
+        "center": [
+          29.0,
+          0.0,
+          3.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:19Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 4,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "gripper",
+        "joint": "gripper_left",
+        "joint_index": 5,
+        "parent_part": "clevis_wrist_roll",
+        "offset_mm": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "pivot_mm": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 58.0,
+        "color_hex": "#ec4899"
+      }
+    },
+    {
+      "filename": "gripper_finger_right.stl",
+      "url": "stl/gripper_finger_right.stl",
+      "component_id": "cad_gripper_finger_right",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 544,
+      "bytes": 27284,
+      "sha256": "c37db47d62cbf53efe61921bda5a4a48ce586b3c70af27837f7ea866252b42a2",
+      "bbox": {
+        "min": [
+          0.0,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          58.0,
+          8.0,
+          6.0
+        ],
+        "dims": [
+          58.0,
+          16.0,
+          6.0
+        ],
+        "center": [
+          29.0,
+          0.0,
+          3.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:20Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 5,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "gripper",
+        "joint": "gripper_right",
+        "joint_index": 5,
+        "parent_part": "clevis_wrist_roll",
+        "offset_mm": [
+          0.0,
+          -12.0,
+          0.0
+        ],
+        "pivot_mm": [
+          6.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 58.0,
+        "color_hex": "#f43f5e"
+      }
+    },
+    {
+      "filename": "psu_terminal_safety_cover.stl",
+      "url": "stl/psu_terminal_safety_cover.stl",
+      "component_id": "cad_psu_terminal_safety_cover",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 1068,
+      "bytes": 53484,
+      "sha256": "c79e7515303cb69ce3f8f18aeb52c476436ee711f9f59d8a6998dff0c4e8cfc6",
+      "bbox": {
+        "min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          104.0,
+          34.0,
+          44.0
+        ],
+        "dims": [
+          104.0,
+          34.0,
+          44.0
+        ],
+        "center": [
+          52.0,
+          17.0,
+          22.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:21Z",
+      "scad_source": "hardware/cad/enclosures.scad",
+      "scad_deps": [
+        "hardware/cad/enclosures.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": false,
+        "group": "enclosures",
+        "joint": null,
+        "joint_index": null,
+        "parent_part": null,
+        "offset_mm": [
+          -190.0,
+          -17.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#ef4444"
+      }
+    },
+    {
+      "filename": "servo_clevis_bracket.stl",
+      "url": "stl/servo_clevis_bracket.stl",
+      "component_id": "cad_servo_clevis_bracket",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 1072,
+      "bytes": 53684,
+      "sha256": "9e26db39939aa13b6dca2f93fa8e6f3de164ad3f26ed9d7bf05245b6ba87b3d3",
+      "bbox": {
+        "min": [
+          -30.0,
+          -13.9,
+          0.0
+        ],
+        "max": [
+          30.0,
+          13.9,
+          28.0
+        ],
+        "dims": [
+          60.0,
+          27.8,
+          28.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          14.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:18Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 3,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "elbow",
+        "joint_index": 2,
+        "parent_part": "elbow_link.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          -14.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": 75.0,
+        "instances": [
+          {
+            "id": "clevis_elbow",
+            "joint": "elbow",
+            "joint_index": 2,
+            "parent_part": "shoulder_link.stl",
+            "offset_mm": [
+              120.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "clevis_wrist_pitch",
+            "joint": "wrist_pitch",
+            "joint_index": 3,
+            "parent_part": "elbow_link.stl",
+            "offset_mm": [
+              110.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "clevis_wrist_roll",
+            "joint": "wrist_roll",
+            "joint_index": 4,
+            "parent_part": "clevis_wrist_pitch",
+            "offset_mm": [
+              45.0,
+              0.0,
+              -14.0
+            ],
+            "rotation_deg": [
+              90.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "color_hex": "#8b5cf6"
+      }
+    },
+    {
+      "filename": "shoulder_link.stl",
+      "url": "stl/shoulder_link.stl",
+      "component_id": "cad_shoulder_link",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2600,
+      "bytes": 130084,
+      "sha256": "8838bd14ca711e7c4ee993710e584e2c40b8cc18bfb35210f008829925e262da",
+      "bbox": {
+        "min": [
+          -15.0,
+          -15.0,
+          0.0
+        ],
+        "max": [
+          135.0,
+          15.0,
+          8.0
+        ],
+        "dims": [
+          150.0,
+          30.0,
+          8.0
+        ],
+        "center": [
+          60.0,
+          0.0,
+          4.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:14Z",
+      "scad_source": "hardware/cad/arm_links.scad",
+      "scad_deps": [
+        "hardware/cad/arm_links.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 1,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "arm",
+        "joint": "shoulder",
+        "joint_index": 1,
+        "parent_part": "turret_hub.stl",
+        "offset_mm": [
+          0.0,
+          -4.0,
+          0.0
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          92.5
+        ],
+        "pivot_frame": "world",
+        "rotation_deg": [
+          -90.0,
+          -90.0,
+          0.0
+        ],
+        "length_mm": 120.0,
+        "color_hex": "#10b981"
+      }
+    },
+    {
+      "filename": "turret_hub.stl",
+      "url": "stl/turret_hub.stl",
+      "component_id": "cad_turret_hub",
+      "subsystem": "cad_print",
+      "format": "binary",
+      "triangles": 2136,
+      "bytes": 106884,
+      "sha256": "7d52a51ea715916d7fea55f1d6b513e217ac9cff3b6ddcc132365045ee380600",
+      "bbox": {
+        "min": [
+          -36.0,
+          -36.0,
+          0.0
+        ],
+        "max": [
+          36.0,
+          36.0,
+          64.0
+        ],
+        "dims": [
+          72.0,
+          72.0,
+          64.0
+        ],
+        "center": [
+          0.0,
+          0.0,
+          32.0
+        ]
+      },
+      "valid": true,
+      "error": null,
+      "mtime_utc": "2026-12-27T10:46:09Z",
+      "scad_source": "hardware/cad/base_turret.scad",
+      "scad_deps": [
+        "hardware/cad/base_turret.scad",
+        "hardware/cad/params.scad"
+      ],
+      "part_id": 2,
+      "stale_vs_scad": false,
+      "role": "printable",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "assembly_transform": {
+        "included_in_assembly": true,
+        "group": "base",
+        "joint": "base",
+        "joint_index": 0,
+        "parent_part": "base_housing.stl",
+        "offset_mm": [
+          0.0,
+          0.0,
+          44.5
+        ],
+        "pivot_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "length_mm": null,
+        "color_hex": "#06b6d4"
+      }
+    }
+  ],
+  "total_triangles": 26560,
+  "total_bytes": 1741826,
+  "stale_count": 1
+}
