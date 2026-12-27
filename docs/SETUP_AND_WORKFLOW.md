@@ -76,20 +76,29 @@ After restarting Bambu Studio, both presets appear under **Process → User pres
 All mechanical dimensions live in `hardware/cad/params.scad`. Changing a tolerance or link length there updates every part automatically.
 
 ### Exporting Individual STLs via OpenSCAD CLI
+All printable STLs are already exported and validated in `hardware/cad/stl/`. To re-export after editing `params.scad` or any model:
+
 ```powershell
 $scad = "$env:LOCALAPPDATA\Programs\OpenSCAD\openscad-2021.01\openscad.com"
 
-# Base housing (dual 6806-2RS bearing bore + concentric MG996R servo mount)
-& $scad -D part_id=1 -o "hardware/cad/stl/base_housing.stl" "hardware/cad/base_turret.scad"
+# Base assembly
+& $scad --export-format binstl -D part_id=1 -o "hardware/cad/stl/base_housing.stl" "hardware/cad/base_turret.scad"
+& $scad --export-format binstl -D part_id=4 -o "hardware/cad/stl/bearing_spacer.stl" "hardware/cad/base_turret.scad"
+& $scad --export-format binstl -D part_id=2 -o "hardware/cad/stl/turret_hub.stl" "hardware/cad/base_turret.scad"
 
-# 4mm outer-race spacer ring between the two 6806-2RS bearings
-& $scad -D part_id=4 -o "hardware/cad/stl/bearing_spacer.stl" "hardware/cad/base_turret.scad"
+# Arm links, brackets & gripper
+& $scad --export-format binstl -D part_id=1 -o "hardware/cad/stl/shoulder_link.stl" "hardware/cad/arm_links.scad"
+& $scad --export-format binstl -D part_id=2 -o "hardware/cad/stl/elbow_link.stl" "hardware/cad/arm_links.scad"
+& $scad --export-format binstl -D part_id=3 -o "hardware/cad/stl/servo_clevis_bracket.stl" "hardware/cad/arm_links.scad"
+& $scad --export-format binstl -D part_id=4 -o "hardware/cad/stl/gripper_finger_left.stl" "hardware/cad/arm_links.scad"
+& $scad --export-format binstl -D part_id=5 -o "hardware/cad/stl/gripper_finger_right.stl" "hardware/cad/arm_links.scad"
 
-# Rotating turret hub (passes through both bearings and holds Shoulder MG996R)
-& $scad -D part_id=2 -o "hardware/cad/stl/turret_hub.stl" "hardware/cad/base_turret.scad"
+# PSU safety cover & electronics tray
+& $scad --export-format binstl -D part_id=1 -o "hardware/cad/stl/psu_terminal_safety_cover.stl" "hardware/cad/enclosures.scad"
+& $scad --export-format binstl -D part_id=2 -o "hardware/cad/stl/electronics_tray.stl" "hardware/cad/enclosures.scad"
 ```
 
-> **Tip:** To inspect internal clearances before printing, open `hardware/cad/base_turret.scad` in OpenSCAD, set `part_id = 3;` (cross-section cutaway), and press `F5`.
+> **Tip:** To inspect how the 3 base parts fit together before printing, open `hardware/cad/stl/base_assembly_cutaway.stl` (half-cutaway) or `hardware/cad/stl/base_assembly_preview.stl` (full assembly), generated from `hardware/cad/base_assembly_preview.scad`.
 
 ---
 

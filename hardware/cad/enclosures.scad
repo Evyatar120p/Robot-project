@@ -56,5 +56,14 @@ module electronics_tray() {
     }
 }
 
-psu_terminal_safety_cover();
-translate([120, 0, 0]) electronics_tray();
+// Select part via CLI: -D part_id=1 (psu_terminal_safety_cover) | 2 (electronics_tray) | 0 (all)
+part_id = 0;
+
+if (part_id == 1) {
+    psu_terminal_safety_cover();
+} else if (part_id == 2) {
+    electronics_tray();
+} else {
+    psu_terminal_safety_cover();
+    translate([120, 0, 0]) electronics_tray();
+}

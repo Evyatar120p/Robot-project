@@ -53,9 +53,24 @@ module gripper_finger() {
     }
 }
 
-// Layout preview (export each module individually to STL)
-lightened_link(shoulder_len);
-translate([0, 42, 0]) lightened_link(elbow_len);
-translate([0, 88, 14]) servo_clevis_bracket();
-translate([80, 88, 0]) gripper_finger();
-translate([80, 110, 0]) mirror([0, 1, 0]) gripper_finger();
+// Select part via CLI: -D part_id=1 (shoulder_link) | 2 (elbow_link) | 3 (servo_clevis_bracket) | 4 (gripper_finger_left) | 5 (gripper_finger_right) | 0 (all)
+part_id = 0;
+
+if (part_id == 1) {
+    lightened_link(shoulder_len);
+} else if (part_id == 2) {
+    lightened_link(elbow_len);
+} else if (part_id == 3) {
+    translate([0, 0, 14]) servo_clevis_bracket();
+} else if (part_id == 4) {
+    gripper_finger();
+} else if (part_id == 5) {
+    mirror([0, 1, 0]) gripper_finger();
+} else {
+    // Layout preview
+    lightened_link(shoulder_len);
+    translate([0, 42, 0]) lightened_link(elbow_len);
+    translate([0, 88, 14]) servo_clevis_bracket();
+    translate([80, 88, 0]) gripper_finger();
+    translate([80, 110, 0]) mirror([0, 1, 0]) gripper_finger();
+}
