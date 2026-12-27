@@ -18,13 +18,15 @@ Full photographed inventory is documented in [robotic-arm-equipment-inventory-20
 ```text
 Robot-project/
 ├── docs/
+│   ├── SETUP_AND_WORKFLOW.md        # Complete post-pull setup, slicer presets, and workflow guide
 │   ├── wiring.md                    # Pinout, power wiring, and electrical safety guide
 │   └── assembly.md                  # PLA print settings, heat-set inserts, and assembly guide
 ├── firmware/
 │   ├── calibration/servo_center/    # Bench test & 90° centering utility (before mounting horns)
 │   └── nodemcu_arm_controller/      # Main NodeMCU firmware (Web UI + smooth motion + Serial JSON)
 ├── hardware/
-│   └── cad/                         # Parametric OpenSCAD models for 3D printing (PLA)
+│   ├── cad/                         # Parametric OpenSCAD models & exported STLs for PLA
+│   └── slicer/bambu_p2s/            # Ready-to-use Bambu Studio P2S process presets (.json)
 ├── software/
 │   ├── kinematics.py                # Analytical forward & inverse kinematics (FK / IK)
 │   └── test_kinematics.py           # Unit tests (pytest)
@@ -32,7 +34,10 @@ Robot-project/
 ```
 
 ## Quick Start
+Start with the full step-by-step guide in **[docs/SETUP_AND_WORKFLOW.md](docs/SETUP_AND_WORKFLOW.md)** (covers toolchain installation, Bambu Studio P2S presets, STL export, testing, wiring, calibration, and flashing).
+
+Summary:
 1. Read [docs/wiring.md](docs/wiring.md) and verify `5.0V` output on the PSU with a multimeter before connecting any electronics.
 2. Flash `firmware/calibration/servo_center/` to the NodeMCU and center all 6 servos to `90°` **before** attaching servo horns.
-3. Print the parts in `hardware/cad/` and follow [docs/assembly.md](docs/assembly.md).
+3. Install the Bambu Studio P2S presets from `hardware/slicer/bambu_p2s/`, print the parts in `hardware/cad/stl/`, and follow [docs/assembly.md](docs/assembly.md).
 4. Flash `firmware/nodemcu_arm_controller/`, connect to the `RobotArm-AP` Wi-Fi network, and open `http://192.168.4.1` in your browser.

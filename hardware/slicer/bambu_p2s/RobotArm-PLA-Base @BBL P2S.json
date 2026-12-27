@@ -1,0 +1,17 @@
+{
+    "type": "process",
+    "name": "RobotArm-PLA-Base @BBL P2S",
+    "inherits": "0.20mm Standard @BBL P2S",
+    "from": "User",
+    "is_custom_defined": "0",
+    "version": "2.0.0.0",
+    "wall_generator": "arachne",
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "30%",
+    "sparse_infill_pattern": "gyroid",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_on_build_plate_only": "1"
+}
