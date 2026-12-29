@@ -107,8 +107,37 @@ code{background:#0b1325;padding:2px 6px;border-radius:6px;font-size:12px;color:#
 
 .foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:8px}
 
+/* Inline 3D Sim Controls */
+.sim-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sim-bar.hidden{display:none}
+.sim-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.sim-item{background:#0c1426;border:1px solid #1b2842;border-radius:10px;padding:8px 11px;display:grid;gap:5px}
+.sim-item-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600}
+.sim-item-top b{color:var(--acc);font-variant-numeric:tabular-nums}
+.sim-item input[type=range],.sim-explode input[type=range]{width:100%;accent-color:var(--acc);cursor:pointer;margin:0}
+.sim-explode{background:#0c1426;border:1px solid #1b2842;border-radius:10px;padding:8px 12px}
+.sim-explode label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.sim-explode b{color:var(--wip)}
+
+/* Inventory & Shopping List */
+.stepper{display:inline-flex;align-items:center;gap:4px;background:#0b1325;border:1px solid var(--line);border-radius:9px;padding:2px 4px}
+.stepper button{background:transparent;color:var(--txt);border:0;width:26px;height:26px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:rgba(56,189,248,.18);color:var(--acc)}
+.stepper input[type=number]{width:46px;background:transparent;color:var(--txt);border:0;text-align:center;font-family:inherit;font-size:13.5px;font-weight:700;outline:none}
+.note-in{width:100%;min-width:140px;background:#0b1325;color:var(--txt);border:1px solid transparent;border-radius:8px;padding:5px 8px;font-family:inherit;font-size:12.5px;outline:none}
+.note-in:hover,.note-in:focus{border-color:var(--line)}
+.inline-form{display:grid;grid-template-columns:2fr .8fr 2fr auto;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.inline-form input{background:#0b1325;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-family:inherit;font-size:13px;outline:none}
+.inline-form input:focus{border-color:var(--acc)}
+.chk{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.row-done td{opacity:.55}
+.row-done td b{text-decoration:line-through}
+.btn-del{background:transparent;border:0;color:var(--mut);font-size:15px;cursor:pointer;padding:4px 7px;border-radius:6px}
+.btn-del:hover{color:var(--bad);background:rgba(239,68,68,.12)}
+
 @media(max-width:860px){
   .remote-grid{grid-template-columns:1fr}
+  .inline-form{grid-template-columns:1fr 1fr}
   .canvas-wrap{height:340px}
   .jrow{grid-template-columns:115px 1fr 42px}
   .tab{min-width:45%;font-size:13px;padding:9px 8px}
