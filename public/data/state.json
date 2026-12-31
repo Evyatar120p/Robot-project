@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T11:13:31Z",
+  "generated_at": "2026-12-31T14:43:37Z",
   "project": {
-    "name": "EEZYbotARM MK2 — Robot Arm Hub",
-    "description": "EEZYbotARM MK2 3-DOF + Gripper robotic arm (3x MG996R + 1x SG90), PCA9685, LOLIN NodeMCU (ESP8266), Bambu Lab P2S PLA prints.",
+    "name": "Taarun666 6-Axis — Robot Arm Hub",
+    "description": "6-Axis Robotic Arm (6x MG996R), PCA9685, LOLIN NodeMCU (ESP8266), Bambu Lab P2S PLA prints.",
     "overall_progress_pct": 64.1,
     "counts": {
-      "total_components": 41,
+      "total_components": 38,
       "completed": 14,
       "in_progress": 23,
       "pending": 4,
       "blocked": 0,
-      "total_stls": 12,
-      "stale_stls": 1
+      "total_stls": 11,
+      "stale_stls": 0
     }
   },
   "subsystems": [
     {
       "id": "cad_print",
-      "name": "הדפסה & STL (EEZYbotARM MK2)",
+      "name": "הדפסה & STL (Taarun666 6-Axis)",
       "progress_pct": 50.0,
-      "component_count": 19
+      "component_count": 11
     },
     {
       "id": "electronics_bom",
@@ -49,8 +49,8 @@
   ],
   "components": [
     {
-      "id": "mk2_ebamk2_001_base",
-      "name": "גוף צריח מסתובב (Base Turret)",
+      "id": "taarun666_base",
+      "name": "בסיס ראשי (Base)",
       "group": "בסיס",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -59,20 +59,42 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_001_base.STL",
-      "stl_url": "stl/mk2/EBAmk2_001_base.STL",
+      "stl_file": "base.stl",
+      "stl_url": "stl/taarun666/base.stl",
       "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
       "dims_mm": [
-        80.0,
-        85.97,
-        71.19
+        121.23,
+        121.25,
+        56.0
       ],
-      "notes": "מחזיק 2× MG996R לזרוע הראשית והאופקית",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "בסיס שולחני לסרוו ציר 1 (MG996R)",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_002_mainarm",
-      "name": "זרוע ראשית (Main Arm 135mm)",
+      "id": "taarun666_waist",
+      "name": "צריח מסתובב (Waist)",
+      "group": "בסיס",
+      "subsystem": "cad_print",
+      "status": "in_progress",
+      "stage": "stl_ready",
+      "progress_pct": 50.0,
+      "owner": "STL",
+      "qty": 1,
+      "optional": false,
+      "stl_file": "waist.stl",
+      "stl_url": "stl/taarun666/waist.stl",
+      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
+      "dims_mm": [
+        96.99,
+        96.99,
+        64.78
+      ],
+      "notes": "מסתובב על הבסיס ומחזיק סרוו כתף (MG996R)",
+      "updated_at": "2026-12-31T14:43:37Z"
+    },
+    {
+      "id": "taarun666_arm1",
+      "name": "זרוע ראשונה / כתף (Arm 1)",
       "group": "זרוע",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -81,20 +103,20 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_002_mainarm.STL",
-      "stl_url": "stl/mk2/EBAmk2_002_mainarm.STL",
+      "stl_file": "arm1.stl",
+      "stl_url": "stl/taarun666/arm1.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        36.8,
-        161.0,
-        33.0
+        67.1,
+        29.13,
+        159.65
       ],
-      "notes": "זרוע אנכית ראשית",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "חוליה ראשונה מהכתף למרפק",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_003_varm",
-      "name": "זרוע הנעה צדדית (Vertical Drive Arm)",
+      "id": "taarun666_arm2",
+      "name": "זרוע שנייה / מרפק (Arm 2)",
       "group": "זרוע",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -103,20 +125,20 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_003_varm.STL",
-      "stl_url": "stl/mk2/EBAmk2_003_varm.STL",
+      "stl_file": "arm2.stl",
+      "stl_url": "stl/taarun666/arm2.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        78.0,
-        30.0,
-        16.0
+        117.42,
+        40.09,
+        41.48
       ],
-      "notes": "מתחברת לסרוו הימני ומניעה את הזרוע האופקית",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "חוליה שנייה מהמרפק לפרק כף היד",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_004_link135",
-      "name": "מוט מקבילי 135 מ״מ (Link 135)",
+      "id": "taarun666_arm3",
+      "name": "זרוע שלישית / שורש כף יד (Arm 3)",
       "group": "זרוע",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -125,21 +147,21 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_004_link135.STL",
-      "stl_url": "stl/mk2/EBAmk2_004_link135.STL",
+      "stl_file": "arm3.stl",
+      "stl_url": "stl/taarun666/arm3.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        12.99,
-        148.01,
-        10.5
+        50.74,
+        33.04,
+        38.61
       ],
-      "notes": "מנגנון מקבילי לשמירת זווית אופקית",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "חוליה שלישית להנעת התפסן",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_005_link135angled",
-      "name": "מוט מקבילי זוויתי (Link 135 Angled)",
-      "group": "זרוע",
+      "id": "taarun666_gripper_base",
+      "name": "בסיס תפסן (Gripper Base)",
+      "group": "תפסן",
       "subsystem": "cad_print",
       "status": "in_progress",
       "stage": "stl_ready",
@@ -147,262 +169,64 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_005_link135angled.STL",
-      "stl_url": "stl/mk2/EBAmk2_005_link135angled.STL",
+      "stl_file": "gripper_base.stl",
+      "stl_url": "stl/taarun666/gripper_base.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        27.5,
-        149.99,
-        5.5
-      ],
-      "notes": "מוט מקבילי קדמי לתפסן",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_006_horarm__",
-      "name": "זרוע אופקית (Horizontal Arm)",
-      "group": "זרוע",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_006_horarm__.STL",
-      "stl_url": "stl/mk2/EBAmk2_006_horarm__.STL",
-      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
-      "dims_mm": [
+        44.4,
         28.0,
-        214.23,
-        40.86
+        77.0
       ],
-      "notes": "הזרוע האופקית הראשית (214 מ״מ)",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "תושבת סרוו התפסן (MG996R)",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_006_horarm_plate",
-      "name": "זרוע אופקית עם פלטה (חלופי)",
-      "group": "חלופי",
+      "id": "taarun666_gripper_1",
+      "name": "לסת תפסן (Gripper Jaw ×2)",
+      "group": "תפסן",
       "subsystem": "cad_print",
-      "status": "completed",
-      "stage": "optional",
-      "progress_pct": 100.0,
+      "status": "in_progress",
+      "stage": "stl_ready",
+      "progress_pct": 50.0,
       "owner": "STL",
-      "qty": 0,
-      "optional": true,
-      "stl_file": "EBAmk2_006_horarm_plate.STL",
-      "stl_url": "stl/mk2/EBAmk2_006_horarm_plate.STL",
+      "qty": 2,
+      "optional": false,
+      "stl_file": "gripper_1.stl",
+      "stl_url": "stl/taarun666/gripper_1.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        45.84,
-        214.23,
-        40.85
+        8.5,
+        20.39,
+        65.3
       ],
-      "notes": "גרסה חלופית עם פלטת חיזוק (אופציונלי)",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "להדפיס 2 יחידות עבור שתי הלסתות",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_007_trialink",
-      "name": "חוליה משולשת מרכזית (Trialink)",
-      "group": "מפרקים",
+      "id": "taarun666_grip_link_1",
+      "name": "זרוע קישור לתפסן (Grip Link ×2)",
+      "group": "תפסן",
       "subsystem": "cad_print",
       "status": "in_progress",
       "stage": "stl_ready",
       "progress_pct": 50.0,
       "owner": "STL",
-      "qty": 1,
+      "qty": 2,
       "optional": false,
-      "stl_file": "EBAmk2_007_trialink.STL",
-      "stl_url": "stl/mk2/EBAmk2_007_trialink.STL",
+      "stl_file": "grip_link_1.stl",
+      "stl_url": "stl/taarun666/grip_link_1.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        83.99,
-        40.26,
-        20.0
-      ],
-      "notes": "מפרק ביניים למנגנון המקבילי",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_008_link147_new",
-      "name": "מוט הנעה 147 מ״מ (Link 147)",
-      "group": "זרוע",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_008_link147_new.STL",
-      "stl_url": "stl/mk2/EBAmk2_008_link147_new.STL",
-      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
-      "dims_mm": [
-        12.99,
-        160.01,
-        10.5
-      ],
-      "notes": "מחבר בין זרוע ההנעה לזרוע האופקית",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_009_trialinkfront",
-      "name": "חוליה קדמית לתפסן (Front Trialink)",
-      "group": "מפרקים",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_009_trialinkfront.STL",
-      "stl_url": "stl/mk2/EBAmk2_009_trialinkfront.STL",
-      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
-      "dims_mm": [
-        40.88,
-        22.0,
-        45.7
-      ],
-      "notes": "שומרת את התפסן אופקי בכל גובה",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_010_gearservo",
-      "name": "גלגל שיניים לסרוו בסיס",
-      "group": "בסיס",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_010_gearservo.STL",
-      "stl_url": "stl/mk2/EBAmk2_010_gearservo.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        40.48,
-        40.4,
-        5.0
-      ],
-      "notes": "מורכב על סרוו הבסיס MG996R",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_010_gearservo_22denti",
-      "name": "גלגל שיניים 22 שיניים (חלופי)",
-      "group": "חלופי",
-      "subsystem": "cad_print",
-      "status": "completed",
-      "stage": "optional",
-      "progress_pct": 100.0,
-      "owner": "STL",
-      "qty": 0,
-      "optional": true,
-      "stl_file": "EBAmk2_010_gearservo_22DENTI.STL",
-      "stl_url": "stl/mk2/EBAmk2_010_gearservo_22DENTI.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        35.77,
-        35.98,
-        5.0
-      ],
-      "notes": "גרסה חלופית 22 שיניים",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_011_gearmast",
-      "name": "טבעת שיניים תחתונה לצריח (חלופי)",
-      "group": "חלופי",
-      "subsystem": "cad_print",
-      "status": "completed",
-      "stage": "optional",
-      "progress_pct": 100.0,
-      "owner": "STL",
-      "qty": 0,
-      "optional": true,
-      "stl_file": "EBAmk2_011_gearmast.STL",
-      "stl_url": "stl/mk2/EBAmk2_011_gearmast.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        78.95,
-        80.0,
-        11.0
-      ],
-      "notes": "גרסה חתוכה",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_011_gearmast_full",
-      "name": "טבעת שיניים מלאה לצריח (Gear Mast)",
-      "group": "בסיס",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_011_gearmast_full.STL",
-      "stl_url": "stl/mk2/EBAmk2_011_gearmast_full.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        77.91,
-        78.0,
-        11.0
-      ],
-      "notes": "טבעת היקפית מלאה לסיבוב 360°",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_012_mainbase",
-      "name": "בסיס ראשי (Main Base)",
-      "group": "בסיס",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_012_mainbase.STL",
-      "stl_url": "stl/mk2/EBAmk2_012_mainbase.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        160.19,
-        89.52,
-        55.0
-      ],
-      "notes": "בסיס שולחני + מסילה לכדורי 6 מ״מ + תושבת סרוו",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_013_lower_base",
-      "name": "מכסה תחתון לבסיס (Lower Base)",
-      "group": "בסיס",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_013_lower_base.STL",
-      "stl_url": "stl/mk2/EBAmk2_013_lower_base.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        85.8,
-        81.57,
+        38.99,
+        4.0,
         8.0
       ],
-      "notes": "סוגר את תחתית הבסיס",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "מוט מקבילי לשמירת תנועה ישרה של הלסתות",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_014_claw_base",
-      "name": "גוף תפסן (Claw Base — SG90)",
+      "id": "taarun666_gear1",
+      "name": "גלגל שיניים מניע לתפסן (Gear 1)",
       "group": "תפסן",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -411,20 +235,20 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_014_claw_base.STL",
-      "stl_url": "stl/mk2/EBAmk2_014_claw_base.STL",
+      "stl_file": "gear1.stl",
+      "stl_url": "stl/taarun666/gear1.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        54.0,
-        24.99,
-        25.0
+        49.28,
+        4.0,
+        26.62
       ],
-      "notes": "דורש מיקרו-סרוו SG90 / MG90S",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "מתחבר לסרוו התפסן",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_015_claw_finger_dx",
-      "name": "אצבע תפסן ימין (Claw Finger DX)",
+      "id": "taarun666_gear2",
+      "name": "גלגל שיניים מונע לתפסן (Gear 2)",
       "group": "תפסן",
       "subsystem": "cad_print",
       "status": "in_progress",
@@ -433,104 +257,38 @@
       "owner": "STL",
       "qty": 1,
       "optional": false,
-      "stl_file": "EBAmk2_015_claw_finger_dx.STL",
-      "stl_url": "stl/mk2/EBAmk2_015_claw_finger_dx.STL",
+      "stl_file": "gear2.stl",
+      "stl_url": "stl/taarun666/gear2.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        57.58,
-        14.0,
-        9.0
+        49.02,
+        4.0,
+        26.63
       ],
-      "notes": "לסת ימנית של הצבת",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "משתלב עם Gear 1 להנעת הלסת הנגדית",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
-      "id": "mk2_ebamk2_016_claw_gear_drive",
-      "name": "גלגל שיניים מניע לתפסן",
-      "group": "תפסן",
+      "id": "taarun666_robotic_arm_assembly",
+      "name": "הרכבה מלאה לתצוגה (Full Assembly)",
+      "group": "תצוגה",
       "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
+      "status": "completed",
+      "stage": "preview",
+      "progress_pct": 100.0,
       "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_016_claw_gear_drive.STL",
-      "stl_url": "stl/mk2/EBAmk2_016_claw_gear_drive.STL",
+      "qty": 0,
+      "optional": true,
+      "stl_file": "robotic_arm_assembly.stl",
+      "stl_url": "stl/taarun666/robotic_arm_assembly.stl",
       "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
       "dims_mm": [
-        17.37,
-        18.0,
-        5.0
+        259.27,
+        133.81,
+        236.1
       ],
-      "notes": "מתחבר לציר סרוו ה-SG90",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_017_claw_finger_sx",
-      "name": "אצבע תפסן שמאל (Claw Finger SX)",
-      "group": "תפסן",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_017_claw_finger_sx.STL",
-      "stl_url": "stl/mk2/EBAmk2_017_claw_finger_sx.STL",
-      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
-      "dims_mm": [
-        58.27,
-        21.51,
-        9.0
-      ],
-      "notes": "לסת שמאלית של הצבת",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_018_claw_gear_driven",
-      "name": "גלגל שיניים מונע לתפסן",
-      "group": "תפסן",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_018_claw_gear_driven.STL",
-      "stl_url": "stl/mk2/EBAmk2_018_claw_gear_driven.STL",
-      "slicer_preset": "RobotArm-PLA-Links @BBL P2S",
-      "dims_mm": [
-        25.31,
-        20.96,
-        7.0
-      ],
-      "notes": "מניע את הלסת הנגדית בצורה סימטרית",
-      "updated_at": "2026-12-29T11:13:31Z"
-    },
-    {
-      "id": "mk2_ebamk2_019_drive_cover",
-      "name": "מכסה מסילת כדורים (Drive Cover)",
-      "group": "בסיס",
-      "subsystem": "cad_print",
-      "status": "in_progress",
-      "stage": "stl_ready",
-      "progress_pct": 50.0,
-      "owner": "STL",
-      "qty": 1,
-      "optional": false,
-      "stl_file": "EBAmk2_019_drive_cover.STL",
-      "stl_url": "stl/mk2/EBAmk2_019_drive_cover.STL",
-      "slicer_preset": "RobotArm-PLA-Base @BBL P2S",
-      "dims_mm": [
-        76.28,
-        78.06,
-        8.0
-      ],
-      "notes": "סוגר מעל גלגל השיניים בבסיס",
-      "updated_at": "2026-12-29T11:13:31Z"
+      "notes": "מודל הרכבה מלא לבדיקה ויזואלית (לא להדפסה כיחידה אחת)",
+      "updated_at": "2026-12-31T14:43:37Z"
     },
     {
       "id": "bom_mg996r_servos",

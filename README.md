@@ -18,7 +18,7 @@ Full photographed inventory is documented in [robotic-arm-equipment-inventory-20
 ```text
 Robot-project/
 ├── .agents/
-│   └── skills/                      # Project AI skills (openscad, 3d-printing)
+│   └── skills/                      # Project AI skills (CAD/3D, PlatformIO/ESP8266, Firebase, Three.js, Robotics)
 ├── docs/
 │   ├── SETUP_AND_WORKFLOW.md        # Complete post-pull setup, slicer presets, and workflow guide
 │   ├── wiring.md                    # Pinout, power wiring, and electrical safety guide

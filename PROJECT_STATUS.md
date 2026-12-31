@@ -18,6 +18,7 @@
 - [x] **סקילים של הפרויקט (2026-12-27):** הותקנו סקילים ייעודיים תחת `.agents/skills/` — CAD/הדפסה (`openscad`, `3d-printing`), קושחה/Embedded (`build-platformio`, `flash-platformio`, `serial-monitor`, `arduino-cli-skill`, `interface-and-bus-debugging`, `power-rail-design`), Firebase (`firebase-basics`, `firebase-hosting-basics`, `firebase-firestore`), ויזואליזציית 3D (`threejs-fundamentals`, `threejs-loaders`, `threejs-animation`), ורובוטיקה (`robotics-design-patterns`, `robot-bringup`, `physical-safety-protocol`).
 - [x] **סדר וארגון קבצים (2026-12-27):** נבדק עץ התיקיות ו-`.gitignore`, ועודכן `README.md`.
 - [x] **Firebase Project (2026-12-27):** הוקם פרויקט Firebase חדש בשם **`Robot Arm 5-DOF`** (Project ID: `robot-arm-5dof`) — מוכן ל-Firebase Hosting ולחיבור דומיין לאחר שהדשבורד יושלם.
+- [x] **מעבר לדגם זרוע `Taarun666 6-Axis Robotic Arm` (2026-12-31):** הורדו כל קבצי ה-STL וה-STEP ל-`hardware/cad/taarun666_6axis/roarm/` (מתאים ל-6× MG996R + ESP8266 + ברגי M3 ללא מיסבים מיוחדים), והאתר ב-`public/` עודכן עם כל 11 קבצי ה-STL (`public/stl/taarun666/`, `public/data/cad_assets.json`, `public/data/state.json`).
 - [x] **Dashboard חי (2026-12-27):** https://robot-arm-5dof.web.app — סטטוס, תתי-מערכות, רכיבים, פעילות ומציג STL תלת-ממדי (WebGL).
   - מקומי: `python dashboard/server.py` → http://127.0.0.1:8765
   - **נוהל עדכון (חובה לכל סוכן בסוף משימה):** לעדכן קובץ זה → `python dashboard/sync_dashboard.py export-static --out public` → `firebase deploy --only hosting`.
