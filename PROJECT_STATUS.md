@@ -18,7 +18,12 @@
 - [x] **סקילים של הפרויקט (2026-12-27):** הותקנו סקילים ייעודיים תחת `.agents/skills/` — CAD/הדפסה (`openscad`, `3d-printing`), קושחה/Embedded (`build-platformio`, `flash-platformio`, `serial-monitor`, `arduino-cli-skill`, `interface-and-bus-debugging`, `power-rail-design`), Firebase (`firebase-basics`, `firebase-hosting-basics`, `firebase-firestore`), ויזואליזציית 3D (`threejs-fundamentals`, `threejs-loaders`, `threejs-animation`), ורובוטיקה (`robotics-design-patterns`, `robot-bringup`, `physical-safety-protocol`).
 - [x] **סדר וארגון קבצים (2026-12-27):** נבדק עץ התיקיות ו-`.gitignore`, ועודכן `README.md`.
 - [x] **Firebase Project (2026-12-27):** הוקם פרויקט Firebase חדש בשם **`Robot Arm 5-DOF`** (Project ID: `robot-arm-5dof`) — מוכן ל-Firebase Hosting ולחיבור דומיין לאחר שהדשבורד יושלם.
-- [x] **מעבר לדגם זרוע `Taarun666 6-Axis Robotic Arm` (2026-12-31):** הורדו כל קבצי ה-STL וה-STEP ל-`hardware/cad/taarun666_6axis/roarm/` (מתאים ל-6× MG996R + ESP8266 + ברגי M3 ללא מיסבים מיוחדים), והאתר ב-`public/` עודכן עם כל 11 קבצי ה-STL (`public/stl/taarun666/`, `public/data/cad_assets.json`, `public/data/state.json`).
+- [x] **מעבר לדגם זרוע `Taarun666 6-Axis Robotic Arm` (2026-12-31):**
+  - **מקור ה-STL וה-STEP:** [`Taarun666/6-axis-robotic-arm`](https://github.com/Taarun666/6-axis-robotic-arm) (ריפוזיטורי קוד פתוח ב-GitHub, תיקיית `roarm/`).
+  - **מיקום מקומי:** `hardware/cad/taarun666_6axis/roarm/` (10 חלקי STL להדפסה + `Robotic Arm.stl` + `Robotic Arm tnp.step`) ועותק לאתר תחת `public/stl/taarun666/`.
+  - **התאמה לחומרה:** 6× `MG996R` + `ESP8266` (`NodeMCU` + `PCA9685`) + ברגי `M3` (ללא צורך במיסבים מיוחדים).
+  - **הגדרות הדפסה (Bambu Lab P2S):** דיזת `0.4 mm`, גובה שכבה `0.20 mm`, `4 Wall Loops`, `Arachne`, מילוי `25%–30% Gyroid` לבסיס (`base.stl`, `waist.stl`) ו-`20% Gyroid` לזרועות ולתפסן.
+  - **עדכון אתר:** עודכנו `public/data/cad_assets.json` ו-`public/data/state.json` ונפרס ל-Firebase Hosting (`https://robot-arm-5dof.web.app`).
 - [x] **Dashboard חי (2026-12-27):** https://robot-arm-5dof.web.app — סטטוס, תתי-מערכות, רכיבים, פעילות ומציג STL תלת-ממדי (WebGL).
   - מקומי: `python dashboard/server.py` → http://127.0.0.1:8765
   - **נוהל עדכון (חובה לכל סוכן בסוף משימה):** לעדכן קובץ זה → `python dashboard/sync_dashboard.py export-static --out public` → `firebase deploy --only hosting`.

@@ -27,7 +27,7 @@ Robot-project/
 │   ├── calibration/servo_center/    # Bench test & 90° centering utility (before mounting horns)
 │   └── nodemcu_arm_controller/      # Main NodeMCU firmware (Web UI + smooth motion + Serial JSON)
 ├── hardware/
-│   ├── cad/                         # Parametric OpenSCAD models & exported STLs/3MFs for PLA
+│   ├── cad/                         # CAD models: Taarun666 6-Axis STLs/STEP (github.com/Taarun666/6-axis-robotic-arm) + custom OpenSCAD
 │   └── slicer/bambu_p2s/            # Ready-to-use Bambu Studio P2S process presets (.json)
 ├── software/
 │   ├── kinematics.py                # Analytical forward & inverse kinematics (FK / IK)
