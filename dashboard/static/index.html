@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>Robot Arm 5-DOF — Control &amp; Status Hub</title>
-<link rel="stylesheet" href="styles.css?v=5" />
+<title>Taarun666 6-Axis Robotic Arm — Control, 3D Sim &amp; Inventory Hub</title>
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 <div class="shell">
@@ -12,7 +12,7 @@
     <div class="brand">
       <div class="logo">🦾</div>
       <div>
-        <h1>Robot Arm 5-DOF</h1>
+        <h1>Taarun666 6-Axis Robotic Arm Hub</h1>
         <div class="subline">
           <span class="dot-live"></span>
           <span id="generated">טוען נתוני פרויקט…</span>
@@ -27,31 +27,43 @@
   </header>
 
   <nav class="tabs" id="tabs" role="tablist">
-    <button class="tab active" data-tab="overview">📊 דאשבורד &amp; 3D</button>
-    <button class="tab" data-tab="inuse">🔌 רכיבים שבשימוש</button>
-    <button class="tab" data-tab="printing">🖨️ הדפסה &amp; STL</button>
-    <button class="tab" data-tab="remote">🎮 שלט זרוע</button>
+    <button class="tab active" data-tab="overview">🤖 סימולציית 3D ודאשבורד</button>
+    <button class="tab" data-tab="inventory">📦 מלאי ורשימת קניות</button>
+    <button class="tab" data-tab="printing">🖨️ חלקים להדפסה (6-Axis)</button>
+    <button class="tab" data-tab="remote">🎮 שלט זרוע (6 צירים)</button>
   </nav>
 
   <!-- SHARED 3D VIEWER STAGE (shown in Overview & Remote) -->
   <section id="viewerSection" class="panel viewer-card">
     <div class="panel-head">
       <div class="head-title">
-        <h2 id="viewerTitle">🤖 זרוע רובוטית מחוברת (3D)</h2>
+        <h2 id="viewerTitle">🤖 Taarun666 6-Axis — זרוע מחוברת (3D)</h2>
         <span class="badge-soft" id="viewerMeta">טוען מודלים…</span>
       </div>
       <div class="viewer-controls">
         <select id="stlSelect" aria-label="בחר תצוגת 3D"></select>
-        <button class="chip active" data-mode="__assembled__">🤖 זרוע מחוברת</button>
-        <button class="chip" data-mode="stl/base_assembly_preview.stl">⚙️ בסיס מורכב</button>
-        <button class="chip" data-mode="stl/base_assembly_cutaway.stl">✂️ חתך</button>
-        <button class="chip" data-mode="__all__">🧩 כל החלקים</button>
+        <button class="chip active" data-mode="__assembled__">🤖 סימולציה חיה</button>
+        <button class="chip" data-mode="stl/taarun666/robotic_arm_assembly.stl">🔩 מודל CAD מלא</button>
+        <button class="chip" data-mode="__all__">🧩 כל 10 החלקים</button>
+        <button class="chip" id="demoBtn" title="הפעל/עצור תנועת הדגמה">▶ הדגמה</button>
         <button class="chip" id="resetCamBtn" title="אפס מצלמה">🎯 מרכז</button>
       </div>
     </div>
+
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="viewer"></canvas>
-      <div class="loader-overlay" id="viewerLoader">טוען קובצי STL…</div>
+      <div class="loader-overlay" id="viewerLoader">טוען קובצי STL של Taarun666 6-Axis…</div>
+    </div>
+
+    <!-- INLINE LIVE SIM CONTROLS (visible in assembled mode) -->
+    <div id="simBar" class="sim-bar">
+      <div class="sim-sliders" id="simSliders"></div>
+      <div class="sim-explode">
+        <label>
+          <span>💥 פירוק חלקים (Exploded): <b id="explodeVal">0%</b></span>
+          <input type="range" id="explodeSlider" min="0" max="100" value="0" />
+        </label>
+      </div>
     </div>
   </section>
 
@@ -67,41 +79,117 @@
     </section>
   </main>
 
-  <!-- TAB 2: COMPONENTS IN USE -->
-  <main id="tab-inuse" class="view-tab">
+  <!-- TAB 2: INVENTORY + SHOPPING LIST -->
+  <main id="tab-inventory" class="view-tab">
+    <section class="grid-stats" id="invStats"></section>
+
+    <!-- OWNED INVENTORY -->
     <section class="panel">
       <div class="panel-head">
-        <h2>🔌 רכיבים שבשימוש (אלקטרוניקה, קושחה ותוכנה)</h2>
+        <div class="head-title">
+          <h2>📦 חלקים שיש לנו במלאי</h2>
+          <span class="badge-soft">נשמר אוטומטית בדפדפן</span>
+        </div>
         <div class="filters">
-          <input type="search" id="inUseSearch" placeholder="חיפוש רכיב…" />
-          <select id="subFilter"><option value="">כל הקטגוריות</option></select>
+          <input type="search" id="invSearch" placeholder="חיפוש במלאי…" />
+          <button class="chip" id="resetInvBtn" title="אפס כמויות שימוש">↺ איפוס</button>
         </div>
       </div>
+
       <div class="table-wrap">
         <table>
-          <thead><tr><th>תמונה</th><th>רכיב</th><th>כמות</th><th>קטגוריה</th><th>סטטוס</th><th>התקדמות</th><th>הערות</th></tr></thead>
-          <tbody id="inUseBody"></tbody>
+          <thead>
+            <tr>
+              <th>תמונה</th>
+              <th>פריט</th>
+              <th>יש במלאי</th>
+              <th>השתמשתי ב-</th>
+              <th>נותר פנוי</th>
+              <th>הערה</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="invBody"></tbody>
         </table>
       </div>
+
+      <form id="addInvForm" class="inline-form">
+        <input type="text" id="newInvName" placeholder="הוסף פריט חדש למלאי…" required />
+        <input type="number" id="newInvQty" min="1" value="1" placeholder="כמות" />
+        <input type="text" id="newInvNote" placeholder="הערה (אופציונלי)" />
+        <button type="submit" class="btn-3d">+ הוסף למלאי</button>
+      </form>
+    </section>
+
+    <!-- SHOPPING LIST -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="head-title">
+          <h2>🛒 מה צריך לקנות (רשימת קניות)</h2>
+          <span class="badge-soft" id="shopCount">0 פריטים</span>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-sfilter="all">הכל</button>
+          <button class="chip" data-sfilter="todo">לקנות</button>
+          <button class="chip" data-sfilter="bought">נקנה ✓</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px">נקנה</th>
+              <th>מה צריך לקנות</th>
+              <th>כמות</th>
+              <th>למה זה נדרש</th>
+              <th style="width:44px"></th>
+            </tr>
+          </thead>
+          <tbody id="shopBody"></tbody>
+        </table>
+      </div>
+
+      <form id="addShopForm" class="inline-form">
+        <input type="text" id="newShopName" placeholder="הוסף פריט לרשימת הקניות…" required />
+        <input type="text" id="newShopQty" value="1" placeholder="כמות (למשל 1 / סט)" />
+        <input type="text" id="newShopNote" placeholder="למה נדרש / הערה" />
+        <button type="submit" class="btn-3d">+ הוסף לקניות</button>
+      </form>
     </section>
   </main>
 
-  <!-- TAB 3: 3D PRINTING & STL -->
+  <!-- TAB 3: 3D PRINTING & STL (Taarun666 6-Axis) -->
   <main id="tab-printing" class="view-tab">
     <section class="grid-stats" id="printStats"></section>
     <section class="panel">
       <div class="panel-head">
-        <h2>🖨️ חלקים להדפסה (Bambu Lab P2S — PLA)</h2>
+        <div>
+          <h2>🖨️ חלקי Taarun666 6-Axis להדפסה (Bambu Lab P2S — דיזה 0.4mm, שכבה 0.20mm, 4 קירות, Gyroid)</h2>
+          <small class="muted">מקור CAD: <a href="https://github.com/Taarun666/6-axis-robotic-arm" target="_blank" rel="noopener" style="color:var(--acc)">Taarun666/6-axis-robotic-arm</a> • מתאים ישירות ל-6× MG996R + ברגי M3 ללא מיסבים מיוחדים</small>
+        </div>
         <div class="filters">
           <button class="chip active" data-pfilter="all">הכל</button>
-          <button class="chip" data-pfilter="ready">STL מוכן</button>
-          <button class="chip" data-pfilter="todo">ממתין להדפסה</button>
+          <button class="chip" data-pfilter="בסיס">בסיס</button>
+          <button class="chip" data-pfilter="זרוע">זרוע</button>
+          <button class="chip" data-pfilter="תפסן">תפסן</button>
+          <button class="chip" data-pfilter="תצוגה">תצוגה</button>
           <button class="chip primary" id="openAssembledBtn">🤖 פתח זרוע מחוברת</button>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>חלק</th><th>סטטוס</th><th>קובץ STL</th><th>פרופיל Bambu P2S</th><th>התקדמות</th><th>תצוגת 3D</th></tr></thead>
+          <thead>
+            <tr>
+              <th style="width:44px">הודפס</th>
+              <th>חלק</th>
+              <th>קבוצה</th>
+              <th>קובץ STL</th>
+              <th>מידות (מ״מ)</th>
+              <th>פרופיל Bambu P2S</th>
+              <th>תצוגת 3D</th>
+            </tr>
+          </thead>
           <tbody id="printBody"></tbody>
         </table>
       </div>
@@ -112,8 +200,8 @@
   <main id="tab-remote" class="view-tab">
     <section class="panel remote-notice">
       <div>
-        <b>🎮 שלט זרוע — מצב הדמיה חיה (מוכן לחיבור חומרה)</b>
-        <div class="muted">הזזת הסליידרים מזיזה עכשיו את הזרוע התלת-ממדית למעלה בזמן אמת! בהמשך נחבר את השליחה ל-NodeMCU (<code>192.168.4.1</code>) או Firebase.</div>
+        <b>🎮 שלט זרוע Taarun666 6-Axis — מצב הדמיה חיה</b>
+        <div class="muted">הזזת 6 הסליידרים מזיזה את הזרוע התלת-ממדית למעלה בזמן אמת (6× MG996R). בהמשך נחבר ל-NodeMCU (<code>192.168.4.1</code>).</div>
       </div>
       <span class="st pending">הדמיה • לא מחובר לחומרה</span>
     </section>
@@ -121,12 +209,12 @@
     <section class="remote-grid">
       <div class="panel">
         <div class="panel-head">
-          <h2>צירים (6× MG996R)</h2>
+          <h2>צירים (6× MG996R — 6-Axis)</h2>
           <div class="preset-row">
             <button class="chip" data-preset="home">🏠 Home</button>
             <button class="chip" data-preset="rest">😴 מנוחה</button>
             <button class="chip" data-preset="pick">🤏 אחיזה</button>
-            <button class="chip" data-preset="wave">👋 נפנוף</button>
+            <button class="chip" data-preset="reach">📦 הושטה</button>
             <button class="chip danger" data-preset="stop">⛔ STOP</button>
           </div>
         </div>
@@ -152,9 +240,9 @@
     </section>
   </main>
 
-  <footer class="foot">Robot Arm 5-DOF Hub • מתעדכן מ-<code>PROJECT_STATUS.md</code> ו-<code>hardware/cad/stl/</code></footer>
+  <footer class="foot">Taarun666 6-Axis Robotic Arm Hub • 6× MG996R + NodeMCU + PCA9685 • Bambu Lab P2S</footer>
 </div>
 <div id="imgModal" class="lightbox hidden"><img id="imgModalSrc" alt="" /><div id="imgModalCap"></div></div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

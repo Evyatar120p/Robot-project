@@ -1,11 +1,11 @@
-// EEZYbotARM MK2 Dashboard — 100% self-contained WebGL 3D Sim + Inventory & Shopping List.
+// Taarun666 6-Axis Robotic Arm Dashboard — 100% self-contained WebGL 3D Sim + Inventory & Shopping List.
 (function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const LS_INV = "mk2_inventory_v1";
-  const LS_SHOP = "mk2_shopping_v1";
-  const LS_PRINTED = "mk2_printed_v1";
+  const LS_INV = "taarun666_inventory_v1";
+  const LS_SHOP = "taarun666_shopping_v1";
+  const LS_PRINTED = "taarun666_printed_v1";
 
   let state = null;
   let lastGeneratedAt = null;
@@ -16,23 +16,25 @@
   let demoRunning = false;
   let demoRAF = null;
 
-  // ---------------- EEZYbotARM MK2 Joints (3x MG996R + 1x SG90) ----------------
+  // ---------------- Taarun666 6-Axis Joints (6x MG996R) ----------------
   const JOINTS = [
-    { name: "סיבוב בסיס (Ch 0 — MG996R)", short: "סיבוב בסיס", min: 0, max: 180, val: 90 },
-    { name: "זרוע ראשית (Ch 1 — MG996R)", short: "זרוע ראשית", min: 45, max: 135, val: 85 },
-    { name: "זרוע אופקית (Ch 2 — MG996R)", short: "זרוע אופקית", min: 45, max: 135, val: 92 },
-    { name: "צבת Gripper (Ch 3 — SG90)", short: "פתיחת צבת", min: 0, max: 90, val: 35 },
+    { name: "סיבוב בסיס / Waist (Ch 0 — MG996R)", short: "בסיס (J1)", min: 0, max: 180, val: 90 },
+    { name: "כתף / Arm 1 (Ch 1 — MG996R)", short: "כתף (J2)", min: 25, max: 155, val: 90 },
+    { name: "מרפק / Arm 2 (Ch 2 — MG996R)", short: "מרפק (J3)", min: 25, max: 155, val: 90 },
+    { name: "מפרק יד Pitch / Arm 3 (Ch 3 — MG996R)", short: "מפרק יד (J4)", min: 20, max: 160, val: 90 },
+    { name: "סיבוב תפסן Roll (Ch 4 — MG996R)", short: "סיבוב תפסן (J5)", min: 0, max: 180, val: 90 },
+    { name: "פתיחת תפסן Gripper (Ch 5 — MG996R)", short: "תפסן (J6)", min: 0, max: 90, val: 35 },
   ];
   const PRESETS = {
-    home: [90, 85, 92, 35],
-    rest: [90, 58, 120, 10],
-    pick: [90, 118, 68, 78],
-    reach: [125, 122, 82, 20],
+    home: [90, 90, 90, 90, 90, 35],
+    rest: [90, 62, 128, 110, 90, 12],
+    pick: [90, 115, 65, 118, 90, 80],
+    reach: [130, 112, 72, 95, 120, 22],
   };
 
   // ---------------- Default Inventory (from Photographed Inventory PDF) ----------------
   const DEFAULT_INVENTORY = [
-    { id: "inv_mg996r", name: "מנוע סרוו סטנדרטי MG996R (180°)", img: "img/part_01.jpg", total: 6, used: 0, note: "MK2 צריך 3 יח׳ (3 ספייר)" },
+    { id: "inv_mg996r", name: "מנוע סרוו סטנדרטי MG996R (180°)", img: "img/part_01.jpg", total: 6, used: 0, note: "Taarun666 6-Axis משתמש בכל 6 המנועים!" },
     { id: "inv_pca9685", name: "בקר סרוו PCA9685 (16 ערוצים I2C)", img: "img/part_02.jpg", total: 3, used: 0, note: "1 פעיל + 2 ספייר" },
     { id: "inv_nano", name: "לוח Arduino Nano-compatible (USB-C)", img: "img/part_03.jpg", total: 1, used: 0, note: "בקר משני אופציונלי" },
     { id: "inv_nodemcu", name: "לוח LOLIN NodeMCU (ESP8266MOD)", img: "img/part_04.jpg", total: 1, used: 0, note: "בקר ראשי עם Wi-Fi" },
@@ -42,21 +44,18 @@
     { id: "inv_barrel", name: "שקע הזנה עגול לפאנל (5.5×2.5 מ״מ)", img: "img/part_08.jpg", total: 1, used: 0, note: "ספייר" },
     { id: "inv_dupont", name: "צרורות חוטי גישור Dupont", img: "img/part_09.jpg", total: 3, used: 0, note: "ללוגיקה / I2C בלבד" },
     { id: "inv_caps", name: "קבלים אלקטרוליטיים 1000µF / 16V", img: "img/part_10.jpg", total: 10, used: 0, note: "1–2 על PCA9685 C2" },
-    { id: "inv_bearings", name: "מיסבים כדוריים אטומים 6806-2RS", img: "img/part_11.jpg", total: 2, used: 0, note: "ID=30, OD=42, W=7 מ״מ" },
-    { id: "inv_m3", name: "ערכת ברגים ואומי מתכת M3", img: "img/part_12.jpg", total: 1, used: 0, note: "קופסה אחת" },
+    { id: "inv_bearings", name: "מיסבים כדוריים אטומים 6806-2RS", img: "img/part_11.jpg", total: 2, used: 0, note: "ספייר (לא נדרש בדגם Taarun666)" },
+    { id: "inv_m3", name: "ערכת ברגים ואומי מתכת M3", img: "img/part_12.jpg", total: 1, used: 0, note: "מתאים ישירות לכל מפרקי Taarun666" },
     { id: "inv_inserts", name: "אינסרטים מפליז M3 + כלי החדרה", img: "img/part_13.jpg", total: 1, used: 0, note: "שקית אחת" },
     { id: "inv_resistors", name: "נגדים ציריים במבחר ערכים", img: "img/part_14.jpg", total: 1, used: 0, note: "שקית אחת" },
     { id: "inv_leds", name: "נוריות LED צבעוניות", img: "img/part_15.jpg", total: 1, used: 0, note: "אריזה אחת" },
   ];
 
-  // ---------------- Default Shopping List (Missing for EEZYbotARM MK2) ----------------
+  // ---------------- Default Shopping List (Minimal for Taarun666 6-Axis) ----------------
   const DEFAULT_SHOPPING = [
-    { id: "shop_sg90", name: "מיקרו-סרוו SG90 / MG90S", qty: "1", note: "חובה לתפסן (Claw) של EEZYbotARM MK2 — MG996R גדול מדי", bought: false },
-    { id: "shop_bb6", name: "כדורי פלדה / BB בקוטר 6 מ״מ", qty: "30 יח׳", note: "למסילת הסיבוב בבסיס של EEZYbotARM MK2", bought: false },
-    { id: "shop_m4", name: "ברגי M4 + אומי נעילה (Nyloc)", qty: "סט", note: "אורכים 16 / 20 / 25 / 30 / 40 מ״מ לצירים של MK2", bought: false },
     { id: "shop_ac", name: "כבל חשמל 230V מוארק (3 גידים עם PE)", qty: "1", note: "לחיווט ספק הכוח 5V/10A בצורה בטיחותית", bought: false },
     { id: "shop_16awg", name: "חוט הזנה עבה 16–18 AWG (אדום/שחור)", qty: "2 מ׳", note: "קו מתח 5V/10A מהספק ל-PCA9685 (אסור Dupont)", bought: false },
-    { id: "shop_pla", name: "פילמנט PLA+ 1.75 מ״מ", qty: "1 גליל", note: "להדפסת חלקי MK2 ב-Bambu Lab P2S (~350g)", bought: false },
+    { id: "shop_pla", name: "פילמנט PLA+ 1.75 מ״מ", qty: "1 גליל", note: "להדפסת 10 חלקי Taarun666 ב-Bambu Lab P2S (~350g)", bought: false },
   ];
 
   function loadJSON(key, fallback) {
@@ -193,163 +192,90 @@
     return meshCache.get(url);
   }
 
-  const cam = { yaw: 0.72, pitch: 0.34, dist: 500, target: [45, 145, 0] };
+  const cam = { yaw: 0.72, pitch: 0.34, dist: 460, target: [45, 130, 0] };
   let drawItems = [];
 
   const GROUP_COLOR = {
-    "בסיס": [0.22, 0.34, 0.52],
-    "זרוע": [0.16, 0.66, 0.90],
-    "מפרקים": [0.92, 0.58, 0.14],
-    "תפסן": [0.88, 0.34, 0.54],
-    "חלופי": [0.46, 0.52, 0.62],
+    "בסיס": [0.20, 0.32, 0.48],
+    "זרוע": [0.14, 0.66, 0.90],
+    "תפסן": [0.90, 0.36, 0.56],
+    "תצוגה": [0.22, 0.72, 0.92],
   };
 
-  // ---------------- EEZYbotARM MK2 Full Assembled Kinematic Chain ----------------
-  function buildMK2AssembledDrawList(L) {
+  // ---------------- Taarun666 6-Axis Kinematic Chain (using exact CAD world coordinates!) ----------------
+  function buildTaarunAssembledDrawList(L) {
     const ZUP = Rx(-Math.PI / 2);
+    // Exact CAD origin shift so base.stl sits centered at (0,0,0) on ground Y=0:
+    // base.stl CAD center = (40.78, -92.88, minZ=36.11)
+    const WORLD_SHIFT = mulAll(ZUP, T(-40.78, 92.88, -36.11));
+
     const items = [];
     const add = (key, color, fn) => { if (L[key]) items.push({ gpu: L[key], color, modelFn: fn }); };
 
-    // Colors by role
-    const C_BASE = [0.20, 0.28, 0.42];
-    const C_GEAR = [0.92, 0.58, 0.14];
-    const C_TURRET = [0.14, 0.64, 0.88];
-    const C_ARM1 = [0.26, 0.50, 0.78];
-    const C_LINK = [0.56, 0.64, 0.76];
-    const C_ARM2 = [0.20, 0.76, 0.95];
-    const C_JOINT = [0.94, 0.62, 0.16];
-    const C_CLAW = [0.88, 0.32, 0.52];
+    const C_BASE = [0.19, 0.27, 0.41];
+    const C_WAIST = [0.14, 0.64, 0.88];
+    const C_ARM1 = [0.24, 0.48, 0.78];
+    const C_ARM2 = [0.18, 0.74, 0.94];
+    const C_ARM3 = [0.94, 0.60, 0.16];
+    const C_GRIP = [0.88, 0.34, 0.54];
+    const C_GEAR = [0.95, 0.75, 0.22];
 
-    // Kinematic state from JOINTS sliders
-    const L1 = 135; // Main arm length (mm)
-    const L2 = 147; // Horizontal forearm length (mm)
-    const Y_SH = 114; // Shoulder pivot height above ground (mm)
+    const ex = () => explodeFactor;
+    const j1 = () => rad(JOINTS[0].val - 90); // Waist yaw around Y
+    const j2 = () => rad(90 - JOINTS[1].val); // Shoulder pitch around Z
+    const j3 = () => rad(90 - JOINTS[2].val); // Elbow pitch around Z
+    const j4 = () => rad(90 - JOINTS[3].val); // Wrist pitch around Z
+    const j5 = () => rad(JOINTS[4].val - 90); // Gripper roll around X
+    const j6 = () => rad((JOINTS[5].val / 90) * 32); // Gripper open/close
 
-    const getYaw = () => rad(JOINTS[0].val - 90);
-    const getQ1 = () => rad(90 - JOINTS[1].val); // 0 = vertical up, + = lean forward
-    const getQ2 = () => rad(JOINTS[2].val - 90); // 0 = horizontal forward, + = pitch up
-    const getGrip = () => rad((JOINTS[3].val / 90) * 34); // 0..34 deg per finger
-    const ex = () => explodeFactor; // 0..1 exploded view
+    // Exact CAD pivots in shifted Y-up space:
+    // P_SH (waist->arm1): (0, 96, 0)
+    // P_EL (arm1->arm2):  (-12, 214, -18)
+    // P_WR (arm2->arm3):  (76, 208, -24)
+    // P_GR (arm3->grip):  (124, 208, -24)
+    const waistM = () => mulAll(T(0, ex() * 22, 0), Ry(j1()));
+    const arm1M = () => mulAll(waistM(), T(0, 96 + ex() * 24, 0), Rz(j2()), T(0, -96, 0));
+    const arm2M = () => mulAll(arm1M(), T(-12 + ex() * 26, 214 + ex() * 14, -18), Rz(j3()), T(12, -214, 18));
+    const arm3M = () => mulAll(arm2M(), T(76 + ex() * 26, 208, -24), Rz(j4()), T(-76, -208, 24));
+    const gripOrigin = () => mulAll(arm3M(), T(126 + ex() * 30, 208, -24), Rx(j5()));
 
-    // 1. Static Main Base (012_mainbase, 013_lower_base, 019_drive_cover, 010_gearservo)
-    add("EBAmk2_012_mainbase.STL", C_BASE, () => {
-      const g = L["EBAmk2_012_mainbase.STL"];
-      return mulAll(T(0, 0, 0), ZUP, T(-45, -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_013_lower_base.STL", [0.15, 0.22, 0.34], () => {
-      const g = L["EBAmk2_013_lower_base.STL"];
-      return mulAll(T(0, -ex() * 28, 0), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_019_drive_cover.STL", [0.28, 0.38, 0.54], () => {
-      const g = L["EBAmk2_019_drive_cover.STL"];
-      return mulAll(T(0, 47 + ex() * 14, 0), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_010_gearservo.STL", C_GEAR, () => {
-      const g = L["EBAmk2_010_gearservo.STL"];
-      return mulAll(T(-55 - ex() * 18, 55 + ex() * 18, 0), Ry(-getYaw() * 2), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
+    // 1. Base (fixed on ground)
+    add("base.stl", C_BASE, () => WORLD_SHIFT);
 
-    // Turret rotation frame
-    const turretFrame = () => Ry(getYaw());
+    // 2. Waist (rotates J1)
+    add("waist.stl", C_WAIST, () => mul(waistM(), WORLD_SHIFT));
 
-    // 2. Rotating Gear Mast + Turret Body (011_gearmast_full, 001_base)
-    add("EBAmk2_011_gearmast_full.STL", C_GEAR, () => {
-      const g = L["EBAmk2_011_gearmast_full.STL"];
-      return mulAll(turretFrame(), T(0, 55 + ex() * 22, 0), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_001_base.STL", C_TURRET, () => {
-      const g = L["EBAmk2_001_base.STL"];
-      return mulAll(turretFrame(), T(0, 66 + ex() * 34, 0), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
+    // 3. Arm 1 (rotates J2 around shoulder)
+    add("arm1.stl", C_ARM1, () => mul(arm1M(), WORLD_SHIFT));
+
+    // 4. Arm 2 (rotates J3 around elbow)
+    add("arm2.stl", C_ARM2, () => mul(arm2M(), WORLD_SHIFT));
+
+    // 5. Arm 3 (rotates J4 around wrist pitch)
+    add("arm3.stl", C_ARM3, () => mul(arm3M(), WORLD_SHIFT));
+
+    // 6. Gripper Base (local origin at 0..44.4 x 0..28 x 0..77)
+    add("gripper_base.stl", C_GRIP, () => {
+      const g = L["gripper_base.stl"];
+      return mulAll(gripOrigin(), Ry(Math.PI / 2), ZUP, T(-g.ctr[0], -g.ctr[1], -g.ctr[2]));
     });
 
-    // Helper: shoulder & elbow & wrist positions in turret frame
-    const shY = () => Y_SH + ex() * 44;
-    const elbowPos = () => {
-      const q1 = getQ1();
-      return [L1 * Math.sin(-q1), shY() + L1 * Math.cos(-q1)];
-    };
-    const wristPos = () => {
-      const [exX, exY] = elbowPos();
-      const q2 = getQ2();
-      return [exX + L2 * Math.cos(q2), exY + L2 * Math.sin(q2)];
-    };
-
-    // 3. Main Vertical Arm (002_mainarm) — length 135mm along STL Y
-    add("EBAmk2_002_mainarm.STL", C_ARM1, () => {
-      const g = L["EBAmk2_002_mainarm.STL"];
-      return mulAll(turretFrame(), T(0, shY(), 0), Rz(getQ1()), T(-g.ctr[0], -(g.mn[1] + 13), -g.ctr[2]));
+    // 7. Gripper Gears & Fingers (open/close with J6)
+    add("gear1.stl", C_GEAR, () => {
+      const g = L["gear1.stl"];
+      return mulAll(gripOrigin(), T(28 + ex() * 12, 8, 12 + ex() * 8), Ry(j6()), ZUP, T(-g.mn[0] - 10, -g.ctr[1], -g.ctr[2]));
     });
-
-    // 4. Rear Parallel Link (004_link135) — keeps elbow trialink level
-    add("EBAmk2_004_link135.STL", C_LINK, () => {
-      const g = L["EBAmk2_004_link135.STL"];
-      return mulAll(turretFrame(), T(-24 - ex() * 14, shY() - 8, -22 - ex() * 22), Rz(getQ1()), T(-g.ctr[0], -(g.mn[1] + 7), -g.ctr[2]));
+    add("gear2.stl", C_GEAR, () => {
+      const g = L["gear2.stl"];
+      return mulAll(gripOrigin(), T(28 + ex() * 12, 8, -12 - ex() * 8), Ry(-j6()), ZUP, T(-g.mn[0] - 10, -g.ctr[1], -g.ctr[2]));
     });
-
-    // 5. Right Drive Arm (003_varm) + 147mm Drive Link (008_link147_new)
-    add("EBAmk2_003_varm.STL", C_JOINT, () => {
-      const g = L["EBAmk2_003_varm.STL"];
-      return mulAll(turretFrame(), T(0, shY(), 28 + ex() * 26), Rz(getQ2()), T(-(g.mn[0] + 15), -g.ctr[1], -g.ctr[2]));
+    add("gripper_1.stl", [0.95, 0.45, 0.62], () => {
+      const g = L["gripper_1.stl"];
+      return mulAll(gripOrigin(), T(46 + ex() * 20, 0, 14 + j6() * 22 + ex() * 12), Ry(Math.PI / 2), T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
     });
-    add("EBAmk2_008_link147_new.STL", C_LINK, () => {
-      const g = L["EBAmk2_008_link147_new.STL"];
-      const q2 = getQ2();
-      const vx = -48 * Math.cos(q2), vy = -48 * Math.sin(q2);
-      return mulAll(turretFrame(), T(vx, shY() + vy, 30 + ex() * 34), Rz(getQ1()), T(-g.ctr[0], -(g.mn[1] + 7), -g.ctr[2]));
-    });
-
-    // 6. Elbow Triangular Link (007_trialink) — stays level!
-    add("EBAmk2_007_trialink.STL", C_JOINT, () => {
-      const g = L["EBAmk2_007_trialink.STL"];
-      const [bx, by] = elbowPos();
-      return mulAll(turretFrame(), T(bx, by + ex() * 14, -18 - ex() * 18), T(-g.ctr[0], -g.ctr[1], -g.ctr[2]));
-    });
-
-    // 7. Horizontal Forearm (006_horarm__) — length 147mm forward + rear tail
-    add("EBAmk2_006_horarm__.STL", C_ARM2, () => {
-      const g = L["EBAmk2_006_horarm__.STL"];
-      const [bx, by] = elbowPos();
-      return mulAll(turretFrame(), T(bx, by + ex() * 18, 0), Rz(getQ2() - Math.PI / 2), T(-g.ctr[0], -(g.mn[1] + 58), -g.ctr[2]));
-    });
-
-    // 8. Front Parallel Link (005_link135angled) — keeps wrist level!
-    add("EBAmk2_005_link135angled.STL", C_LINK, () => {
-      const g = L["EBAmk2_005_link135angled.STL"];
-      const [bx, by] = elbowPos();
-      return mulAll(turretFrame(), T(bx + 12, by + 18 + ex() * 26, -16 - ex() * 20), Rz(getQ2() - Math.PI / 2), T(-g.ctr[0], -(g.mn[1] + 8), -g.ctr[2]));
-    });
-
-    // 9. Wrist Front Trialink (009_trialinkfront) — always horizontal!
-    add("EBAmk2_009_trialinkfront.STL", C_JOINT, () => {
-      const g = L["EBAmk2_009_trialinkfront.STL"];
-      const [wx, wy] = wristPos();
-      return mulAll(turretFrame(), T(wx + ex() * 24, wy + ex() * 18, 0), ZUP, T(-g.ctr[0], -g.ctr[1], -g.ctr[2]));
-    });
-
-    // 10. Claw Base + Meshed Gears + Left & Right Fingers (always horizontal!)
-    const clawOrigin = () => {
-      const [wx, wy] = wristPos();
-      return mulAll(turretFrame(), T(wx + 24 + ex() * 44, wy + ex() * 18, 0));
-    };
-    add("EBAmk2_014_claw_base.STL", C_BASE, () => {
-      const g = L["EBAmk2_014_claw_base.STL"];
-      return mulAll(clawOrigin(), ZUP, T(-g.mn[0], -g.ctr[1], -g.ctr[2]));
-    });
-    add("EBAmk2_016_claw_gear_drive.STL", C_GEAR, () => {
-      const g = L["EBAmk2_016_claw_gear_drive.STL"];
-      return mulAll(clawOrigin(), T(24, 15 + ex() * 14, 9 + ex() * 6), Ry(getGrip()), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_018_claw_gear_driven.STL", C_GEAR, () => {
-      const g = L["EBAmk2_018_claw_gear_driven.STL"];
-      return mulAll(clawOrigin(), T(24, 15 + ex() * 14, -9 - ex() * 6), Ry(-getGrip()), ZUP, T(-g.ctr[0], -g.ctr[1], -g.mn[2]));
-    });
-    add("EBAmk2_015_claw_finger_dx.STL", C_CLAW, () => {
-      const g = L["EBAmk2_015_claw_finger_dx.STL"];
-      return mulAll(clawOrigin(), T(34 + ex() * 18, 4, 13 + ex() * 12), Ry(getGrip()), ZUP, T(-g.mn[0] - 6, -g.ctr[1], -g.ctr[2]));
-    });
-    add("EBAmk2_017_claw_finger_sx.STL", C_CLAW, () => {
-      const g = L["EBAmk2_017_claw_finger_sx.STL"];
-      return mulAll(clawOrigin(), T(34 + ex() * 18, 4, -13 - ex() * 12), Ry(-getGrip()), ZUP, T(-g.mn[0] - 6, -g.ctr[1], -g.ctr[2]));
+    add("grip_link_1.stl", [0.76, 0.82, 0.90], () => {
+      const g = L["grip_link_1.stl"];
+      return mulAll(gripOrigin(), T(38 + ex() * 16, -6, -14 - j6() * 22 - ex() * 12), ZUP, T(-g.ctr[0], -g.ctr[1], -g.ctr[2]));
     });
 
     return items;
@@ -357,11 +283,13 @@
 
   function resetCamera() {
     if (currentMode === "__assembled__") {
-      cam.yaw = 0.72; cam.pitch = 0.34; cam.dist = 520; cam.target = [50, 150, 0];
+      cam.yaw = 0.72; cam.pitch = 0.32; cam.dist = 460; cam.target = [45, 130, 0];
     } else if (currentMode === "__all__") {
-      cam.yaw = 0.55; cam.pitch = 0.72; cam.dist = 640; cam.target = [0, 20, 0];
+      cam.yaw = 0.55; cam.pitch = 0.72; cam.dist = 560; cam.target = [0, 20, 0];
+    } else if (currentMode.includes("robotic_arm_assembly")) {
+      cam.yaw = 0.72; cam.pitch = 0.32; cam.dist = 460; cam.target = [0, 120, 0];
     } else {
-      cam.yaw = 0.65; cam.pitch = 0.45; cam.dist = 220; cam.target = [0, 30, 0];
+      cam.yaw = 0.65; cam.pitch = 0.45; cam.dist = 220; cam.target = [0, 35, 0];
     }
     draw();
   }
@@ -373,7 +301,7 @@
       label: a.label || a.filename || a.name,
       group: a.group || "אחר",
       optional: Boolean(a.optional),
-      url: a.url || ("stl/mk2/" + (a.filename || a.name)),
+      url: a.url || ("stl/taarun666/" + (a.filename || a.name)),
     })).filter((a) => a.name);
     return includeOptional ? out : out.filter((a) => !a.optional);
   }
@@ -390,26 +318,21 @@
     try {
       let totalTris = 0;
       if (mode === "__assembled__") {
-        $("viewerTitle").textContent = "🤖 EEZYbotARM MK2 — זרוע מחוברת (סימולציה חיה)";
+        $("viewerTitle").textContent = "🤖 Taarun666 6-Axis — סימולציה קינמטית חיה (6 צירים)";
         const activeNames = [
-          "EBAmk2_012_mainbase.STL", "EBAmk2_013_lower_base.STL", "EBAmk2_019_drive_cover.STL",
-          "EBAmk2_010_gearservo.STL", "EBAmk2_011_gearmast_full.STL", "EBAmk2_001_base.STL",
-          "EBAmk2_002_mainarm.STL", "EBAmk2_003_varm.STL", "EBAmk2_004_link135.STL",
-          "EBAmk2_005_link135angled.STL", "EBAmk2_006_horarm__.STL", "EBAmk2_007_trialink.STL",
-          "EBAmk2_008_link147_new.STL", "EBAmk2_009_trialinkfront.STL", "EBAmk2_014_claw_base.STL",
-          "EBAmk2_015_claw_finger_dx.STL", "EBAmk2_016_claw_gear_drive.STL", "EBAmk2_017_claw_finger_sx.STL",
-          "EBAmk2_018_claw_gear_driven.STL",
+          "base.stl", "waist.stl", "arm1.stl", "arm2.stl", "arm3.stl",
+          "gripper_base.stl", "gripper_1.stl", "grip_link_1.stl", "gear1.stl", "gear2.stl",
         ].filter((n) => byName[n]);
         const loaded = {};
         await Promise.all(activeNames.map(async (n) => { loaded[n] = await loadMeshGPU(byName[n]); }));
-        drawItems = buildMK2AssembledDrawList(loaded);
+        drawItems = buildTaarunAssembledDrawList(loaded);
         totalTris = drawItems.reduce((a, x) => a + x.gpu.tris, 0);
         resetCamera();
       } else if (mode === "__all__") {
-        $("viewerTitle").textContent = "🧩 כל חלקי EEZYbotARM MK2 פרוסים להדפסה";
+        $("viewerTitle").textContent = "🧩 כל 10 חלקי Taarun666 6-Axis להדפסה";
         const list = stlList(false);
         const gpus = await Promise.all(list.map((a) => loadMeshGPU(a.url).catch(() => null)));
-        const cols = 5;
+        const cols = 4;
         const ZUP = Rx(-Math.PI / 2);
         let x = 0, z = 0, rowD = 0, maxX = 0;
         const placed = [];
@@ -438,7 +361,7 @@
         const M = mul(T(-cx, -g.mn[2], cy), ZUP);
         drawItems = [{ gpu: g, color: GROUP_COLOR[item?.group] || [0.16, 0.66, 0.90], modelFn: () => M }];
         totalTris = g.tris;
-        cam.yaw = 0.65; cam.pitch = 0.45; cam.dist = maxD * 2.1; cam.target = [0, h / 2, 0];
+        cam.yaw = 0.65; cam.pitch = 0.42; cam.dist = maxD * 1.9; cam.target = [0, h / 2, 0];
         draw();
       }
       $("viewerMeta").textContent = `${drawItems.length} חלקים • ${Math.round(totalTris).toLocaleString()} משולשים`;
@@ -490,7 +413,7 @@
     }
   }
 
-  // ---------------- Demo Animation ----------------
+  // ---------------- Demo Animation (6-Axis) ----------------
   function toggleDemo() {
     demoRunning = !demoRunning;
     $("demoBtn").classList.toggle("active", demoRunning);
@@ -501,10 +424,12 @@
       const step = (now) => {
         if (!demoRunning) return;
         const t = (now - t0) / 1000;
-        setJointValue(0, Math.round(90 + Math.sin(t * 0.7) * 55));
-        setJointValue(1, Math.round(90 + Math.sin(t * 1.1) * 28));
-        setJointValue(2, Math.round(92 + Math.cos(t * 1.1) * 24));
-        setJointValue(3, Math.round(45 + Math.sin(t * 2.2) * 38));
+        setJointValue(0, Math.round(90 + Math.sin(t * 0.65) * 55));
+        setJointValue(1, Math.round(90 + Math.sin(t * 1.0) * 28));
+        setJointValue(2, Math.round(90 + Math.cos(t * 1.0) * 26));
+        setJointValue(3, Math.round(90 + Math.sin(t * 1.3) * 25));
+        setJointValue(4, Math.round(90 + Math.cos(t * 1.5) * 45));
+        setJointValue(5, Math.round(45 + Math.sin(t * 2.2) * 35));
         draw();
         demoRAF = requestAnimationFrame(step);
       };
@@ -590,7 +515,7 @@
   function updateCmd(stop) {
     const speed = +$("speedSlider").value;
     $("speedVal").textContent = speed + "°/s";
-    const payload = stop ? { cmd: "stop" } : { cmd: "move", model: "EEZYbotARM_MK2", angles: JOINTS.map((j) => j.val), speed };
+    const payload = stop ? { cmd: "stop" } : { cmd: "move", model: "Taarun666_6Axis", angles: JOINTS.map((j) => j.val), speed };
     $("cmdPreview").textContent = JSON.stringify(payload, null, 2);
   }
 
@@ -662,15 +587,15 @@
       </tr>`).join("") || `<tr><td colspan="5" class="muted">רשימת הקניות ריקה 🎉</td></tr>`;
   }
 
-  // ---------------- Printing Tab Rendering (MK2) ----------------
+  // ---------------- Printing Tab Rendering (Taarun666 6-Axis) ----------------
   function renderPrinting() {
     const cad = (state?.components || []).filter((c) => c.subsystem === "cad_print");
     const req = cad.filter((c) => !c.optional);
     const printedCnt = req.filter((c) => printedMap[c.id]).length;
     $("printStats").innerHTML = `
-      <div class="card"><div class="muted">חלקי MK2 חובה להדפסה</div><div class="card-num">${req.length}</div></div>
+      <div class="card"><div class="muted">חלקי Taarun666 להדפסה</div><div class="card-num">${req.length}</div></div>
       <div class="card"><div class="muted">הודפסו כבר</div><div class="card-num" style="color:var(--ok)">${printedCnt} / ${req.length}</div></div>
-      <div class="card"><div class="muted">חלקים חלופיים ב-ZIP</div><div class="card-num">${cad.length - req.length}</div></div>`;
+      <div class="card"><div class="muted">פרופיל Bambu Lab P2S</div><div class="card-num" style="font-size:16px">0.4mm • 0.20mm • 4 Walls</div></div>`;
 
     const rows = cad.filter((c) => printFilter === "all" || c.group === printFilter);
     document.querySelectorAll("[data-pfilter]").forEach((b) => b.classList.toggle("active", b.dataset.pfilter === printFilter));
@@ -679,12 +604,12 @@
       const dims = Array.isArray(c.dims_mm) ? `${c.dims_mm[0]}×${c.dims_mm[1]}×${c.dims_mm[2]}` : "—";
       return `
         <tr class="${done ? "row-done" : ""}">
-          <td><input type="checkbox" class="chk" ${done ? "checked" : ""} data-print-toggle="${esc(c.id)}" /></td>
+          <td>${c.optional ? "—" : `<input type="checkbox" class="chk" ${done ? "checked" : ""} data-print-toggle="${esc(c.id)}" />`}</td>
           <td><b>${esc(c.name)}</b><div class="muted">${esc(c.notes || "")}</div></td>
           <td><span class="st ${c.optional ? "pending" : "in_progress"}">${esc(c.group || "—")}</span></td>
           <td><code>${esc(c.stl_file || "")}</code></td>
           <td class="muted">${dims}</td>
-          <td class="muted">${esc(c.slicer_preset || "—")}</td>
+          <td class="muted">${esc(c.slicer_preset || "0.20mm • 4w • Gyroid")}</td>
           <td>${c.stl_url ? `<button class="btn-3d" data-view-stl="${esc(c.stl_url)}">צפה ב-3D</button>` : "—"}</td>
         </tr>`;
     }).join("");
@@ -734,9 +659,10 @@
     const sel = $("stlSelect");
     const assets = stlList(true);
     sel.innerHTML =
-      `<option value="__assembled__">🤖 EEZYbotARM MK2 — זרוע מחוברת</option>` +
-      `<option value="__all__">🧩 כל 19 החלקים פרוסים</option>` +
-      assets.map((a) => `<option value="${esc(a.url)}">${esc(a.label)} (${esc(a.name)})</option>`).join("");
+      `<option value="__assembled__">🤖 Taarun666 6-Axis — סימולציה חיה (6 צירים)</option>` +
+      `<option value="stl/taarun666/robotic_arm_assembly.stl">🔩 מודל CAD מלא (Assembly)</option>` +
+      `<option value="__all__">🧩 כל 10 החלקים להדפסה פרוסים</option>` +
+      assets.filter((a) => !a.optional).map((a) => `<option value="${esc(a.url)}">${esc(a.label)} (${esc(a.name)})</option>`).join("");
     sel.value = currentMode;
 
     renderInventory();

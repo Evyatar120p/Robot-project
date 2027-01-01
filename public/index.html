@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>EEZYbotARM MK2 — Control, 3D Sim &amp; Inventory Hub</title>
-<link rel="stylesheet" href="styles.css?v=6" />
+<title>Taarun666 6-Axis Robotic Arm — Control, 3D Sim &amp; Inventory Hub</title>
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 <div class="shell">
@@ -12,7 +12,7 @@
     <div class="brand">
       <div class="logo">🦾</div>
       <div>
-        <h1>EEZYbotARM MK2 Hub</h1>
+        <h1>Taarun666 6-Axis Robotic Arm Hub</h1>
         <div class="subline">
           <span class="dot-live"></span>
           <span id="generated">טוען נתוני פרויקט…</span>
@@ -29,21 +29,22 @@
   <nav class="tabs" id="tabs" role="tablist">
     <button class="tab active" data-tab="overview">🤖 סימולציית 3D ודאשבורד</button>
     <button class="tab" data-tab="inventory">📦 מלאי ורשימת קניות</button>
-    <button class="tab" data-tab="printing">🖨️ חלקים להדפסה (MK2)</button>
-    <button class="tab" data-tab="remote">🎮 שלט זרוע</button>
+    <button class="tab" data-tab="printing">🖨️ חלקים להדפסה (6-Axis)</button>
+    <button class="tab" data-tab="remote">🎮 שלט זרוע (6 צירים)</button>
   </nav>
 
   <!-- SHARED 3D VIEWER STAGE (shown in Overview & Remote) -->
   <section id="viewerSection" class="panel viewer-card">
     <div class="panel-head">
       <div class="head-title">
-        <h2 id="viewerTitle">🤖 EEZYbotARM MK2 — זרוע מחוברת (3D)</h2>
+        <h2 id="viewerTitle">🤖 Taarun666 6-Axis — זרוע מחוברת (3D)</h2>
         <span class="badge-soft" id="viewerMeta">טוען מודלים…</span>
       </div>
       <div class="viewer-controls">
         <select id="stlSelect" aria-label="בחר תצוגת 3D"></select>
-        <button class="chip active" data-mode="__assembled__">🤖 זרוע מחוברת</button>
-        <button class="chip" data-mode="__all__">🧩 כל החלקים פרוסים</button>
+        <button class="chip active" data-mode="__assembled__">🤖 סימולציה חיה</button>
+        <button class="chip" data-mode="stl/taarun666/robotic_arm_assembly.stl">🔩 מודל CAD מלא</button>
+        <button class="chip" data-mode="__all__">🧩 כל 10 החלקים</button>
         <button class="chip" id="demoBtn" title="הפעל/עצור תנועת הדגמה">▶ הדגמה</button>
         <button class="chip" id="resetCamBtn" title="אפס מצלמה">🎯 מרכז</button>
       </div>
@@ -51,7 +52,7 @@
 
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="viewer"></canvas>
-      <div class="loader-overlay" id="viewerLoader">טוען קובצי STL של EEZYbotARM MK2…</div>
+      <div class="loader-overlay" id="viewerLoader">טוען קובצי STL של Taarun666 6-Axis…</div>
     </div>
 
     <!-- INLINE LIVE SIM CONTROLS (visible in assembled mode) -->
@@ -158,19 +159,21 @@
     </section>
   </main>
 
-  <!-- TAB 3: 3D PRINTING & STL (MK2) -->
+  <!-- TAB 3: 3D PRINTING & STL (Taarun666 6-Axis) -->
   <main id="tab-printing" class="view-tab">
     <section class="grid-stats" id="printStats"></section>
     <section class="panel">
       <div class="panel-head">
-        <h2>🖨️ חלקי EEZYbotARM MK2 להדפסה (Bambu Lab P2S — PLA)</h2>
+        <div>
+          <h2>🖨️ חלקי Taarun666 6-Axis להדפסה (Bambu Lab P2S — דיזה 0.4mm, שכבה 0.20mm, 4 קירות, Gyroid)</h2>
+          <small class="muted">מקור CAD: <a href="https://github.com/Taarun666/6-axis-robotic-arm" target="_blank" rel="noopener" style="color:var(--acc)">Taarun666/6-axis-robotic-arm</a> • מתאים ישירות ל-6× MG996R + ברגי M3 ללא מיסבים מיוחדים</small>
+        </div>
         <div class="filters">
           <button class="chip active" data-pfilter="all">הכל</button>
           <button class="chip" data-pfilter="בסיס">בסיס</button>
           <button class="chip" data-pfilter="זרוע">זרוע</button>
-          <button class="chip" data-pfilter="מפרקים">מפרקים</button>
           <button class="chip" data-pfilter="תפסן">תפסן</button>
-          <button class="chip" data-pfilter="חלופי">חלופי</button>
+          <button class="chip" data-pfilter="תצוגה">תצוגה</button>
           <button class="chip primary" id="openAssembledBtn">🤖 פתח זרוע מחוברת</button>
         </div>
       </div>
@@ -197,8 +200,8 @@
   <main id="tab-remote" class="view-tab">
     <section class="panel remote-notice">
       <div>
-        <b>🎮 שלט זרוע EEZYbotARM MK2 — מצב הדמיה חיה</b>
-        <div class="muted">הזזת הסליידרים מזיזה את הזרוע התלת-ממדית למעלה בזמן אמת (3× MG996R + 1× SG90). בהמשך נחבר ל-NodeMCU (<code>192.168.4.1</code>).</div>
+        <b>🎮 שלט זרוע Taarun666 6-Axis — מצב הדמיה חיה</b>
+        <div class="muted">הזזת 6 הסליידרים מזיזה את הזרוע התלת-ממדית למעלה בזמן אמת (6× MG996R). בהמשך נחבר ל-NodeMCU (<code>192.168.4.1</code>).</div>
       </div>
       <span class="st pending">הדמיה • לא מחובר לחומרה</span>
     </section>
@@ -206,7 +209,7 @@
     <section class="remote-grid">
       <div class="panel">
         <div class="panel-head">
-          <h2>צירים (3× MG996R + 1× SG90)</h2>
+          <h2>צירים (6× MG996R — 6-Axis)</h2>
           <div class="preset-row">
             <button class="chip" data-preset="home">🏠 Home</button>
             <button class="chip" data-preset="rest">😴 מנוחה</button>
@@ -237,9 +240,9 @@
     </section>
   </main>
 
-  <footer class="foot">EEZYbotARM MK2 Hub • כל חלקי ה-STL, סימולציית 3D חיה, מלאי ורשימת קניות</footer>
+  <footer class="foot">Taarun666 6-Axis Robotic Arm Hub • 6× MG996R + NodeMCU + PCA9685 • Bambu Lab P2S</footer>
 </div>
 <div id="imgModal" class="lightbox hidden"><img id="imgModalSrc" alt="" /><div id="imgModalCap"></div></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
